@@ -2,8 +2,12 @@
 
 function initHeroScrollArrow(): void {
   const link = document.querySelector<HTMLAnchorElement>(".hero__scroll");
-  const target = document.querySelector("#pricing");
-  if (!link || !target) return;
+  if (!link) return;
+
+  const hash = link.getAttribute("href")?.trim();
+  if (!hash?.startsWith("#")) return;
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target) return;
 
   link.addEventListener("click", (e) => {
     e.preventDefault();
@@ -12,7 +16,7 @@ function initHeroScrollArrow(): void {
       behavior: prefersReduced ? "auto" : "smooth",
       block: "start",
     });
-    history.replaceState(null, "", "#pricing");
+    history.replaceState(null, "", hash);
   });
 }
 

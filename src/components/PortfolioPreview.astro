@@ -1,0 +1,78 @@
+---
+import { portfolioPreviewItems } from "../data/home.ts";
+import { ExternalLink } from "@lucide/astro";
+---
+
+<section id="work" class="section section--portfolio-preview section--band-showcase" aria-labelledby="work-heading">
+  <div class="section__band-inner">
+    <div class="section__head">
+      <p class="section__eyebrow">Proof & examples</p>
+      <h2 id="work-heading">Recent work & example builds</h2>
+      <p>
+        <span class="portfolio-preview__disclaimer">Demo and sample layouts for illustration—not all implied client work.</span>
+        Explore structure, clarity, and contact-ready design. <a href="/portfolio">View full portfolio</a>
+      </p>
+    </div>
+
+    <ul class="portfolio-preview-grid">
+      {portfolioPreviewItems.map((item) => (
+        <li class="portfolio-preview-card">
+          <div class="portfolio-preview-card__frame">
+            <div class="portfolio-preview-card__chrome" aria-hidden="true">
+              <span class="portfolio-preview-card__dot"></span>
+              <span class="portfolio-preview-card__dot"></span>
+              <span class="portfolio-preview-card__dot"></span>
+              <span class="portfolio-preview-card__url-bar">{item.comingSoon ? "example.preview" : "demo.build"}</span>
+            </div>
+            <div class="portfolio-preview-card__viewport">
+              {item.image && item.href && !item.comingSoon ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+                  <img
+                    src={item.image}
+                    alt={`Preview of ${item.title} example site`}
+                    width="800"
+                    height="450"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ) : (
+                <div class="portfolio-preview-card__placeholder" aria-hidden="true">
+                  <span class="portfolio-preview-card__placeholder-label">
+                    {item.comingSoon ? "Layout in progress" : "Sample"}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+          <div class="portfolio-preview-card__body">
+            {item.isDemo && (
+              <span class="portfolio-preview-card__badge">Demo build</span>
+            )}
+            <p class="portfolio-preview-card__type">{item.businessType}</p>
+            <h3 class="portfolio-preview-card__title">{item.title}</h3>
+            <p class="portfolio-preview-card__benefit">{item.benefit}</p>
+            {item.href && !item.comingSoon ? (
+              <a
+                class="portfolio-preview-card__cta"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.cta}
+                <ExternalLink size={16} stroke-width={2} aria-hidden="true" />
+              </a>
+            ) : (
+              <span class="portfolio-preview-card__cta portfolio-preview-card__cta--muted">{item.cta}</span>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="section__actions section__actions--on-showcase">
+      <a class="button button--primary" href="/#contact">Start Your Website Project</a>
+      <a class="button button--secondary button--on-showcase" href="/#pricing">View Packages</a>
+    </div>
+  </div>
+</section>

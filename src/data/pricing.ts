@@ -4,7 +4,8 @@ export type WebsitePlan = {
   priceWas?: string;
   /** Current (sale) price */
   price: string;
-  note: string;
+  /** Who this package is best for (shown under the title) */
+  bestFor: string;
   /** Short intro (grey body) above the feature list */
   description: string;
   items: string[];
@@ -34,35 +35,28 @@ export const websitePlans: WebsitePlan[] = [
     name: "Seedling",
     priceWas: "$1,500",
     price: "$999",
-    note: "Perfect for getting started",
+    bestFor: "Best for simple one-page websites.",
     description:
-      "A clean, single-page website to establish your online presence. Ideal for new businesses, freelancers, and solo entrepreneurs.",
+      "Establish credibility fast with one focused page—services, contact, hours, and location in one place.",
     items: [
-      "One focused landing-style page",
-      "Best for businesses that need services, contact details, hours, and location in one place",
-      "Mobile-friendly custom layout built from shared studio components",
-      "Basic on-page search engine setup",
-      "Contact section and inquiry form setup",
-      "One round of revisions after first review",
-      "Static marketing site only",
+      "One landing-style page",
+      "Mobile-friendly layout built for speed",
+      "Contact form & inquiry setup",
+      "Basic on-page SEO setup",
     ],
   },
   {
     name: "Evergreen",
     priceWas: "$2,500",
     price: "$1,799",
-    note: "Most popular choice",
+    bestFor: "Best for established businesses that need a polished multi-page site.",
     description:
-      "A multi-page website with everything a growing business needs. Professional, polished, and built for credibility.",
+      "A fuller site with room for trust-building content—ideal when customers compare you before they call.",
     items: [
-      "Up to 5 pages such as Home, About, Services, Contact, and Location",
-      "Best for small businesses that need a fuller website with room for trust-building content",
-      "Component-based layout tailored to your business and content",
-      "Mobile-friendly design across all included pages",
-      "Basic on-page search engine setup across the site",
-      "Contact form setup and launch support",
-      "Up to two rounds of revisions after first review",
-      "Static marketing site only",
+      "Up to 5 pages (Home, About, Services, Contact, +1)",
+      "Tailored layout for credibility & leads",
+      "SEO basics across all included pages",
+      "Launch support & contact form setup",
     ],
     featured: true,
     badge: "Most popular",
@@ -71,18 +65,14 @@ export const websitePlans: WebsitePlan[] = [
     name: "Canopy",
     priceWas: "$3,400",
     price: "$2,499",
-    note: "The full experience",
+    bestFor: "Best for businesses with multiple services, galleries, FAQs, or location pages.",
     description:
-      "A premium, fully custom website for businesses that want to stand out. Every detail is tailored to your brand.",
+      "More room for offerings, galleries, and FAQs—without turning your site into a complex app.",
     items: [
-      "Up to 7 pages for added services, FAQs, galleries, or location-specific content",
-      "Best for businesses that need more room for content while staying simple and easy to manage",
-      "Organized site structure and content layout guidance",
-      "Mobile-friendly design across all included pages",
-      "Basic analytics setup",
-      "Basic on-page search engine setup across the site",
-      "Up to two rounds of revisions after first review",
-      "Static marketing site only",
+      "Up to 7 pages for services, FAQs, gallery, or locations",
+      "Structured navigation for multiple offerings",
+      "Analytics setup included",
+      "Launch support & SEO across the site",
     ],
   },
 ];
@@ -93,15 +83,14 @@ export const carePlans: CarePlan[] = [
     priceAmountWas: "$120",
     priceAmount: "$75",
     pricePeriod: "/month",
-    tagline: "Essential maintenance",
+    tagline: "Essential upkeep",
     description:
-      "Ideal for businesses that need their site kept healthy with small updates and tweaks. About 30 minutes of hands-on work per month.",
+      "Keep your site healthy with small updates, security patches, and a quick monthly check-in—about 30 minutes of hands-on help.",
     items: [
-      "~30 min of maintenance per month",
-      "Monthly security & software updates",
-      "Up to 2 small text or image changes",
+      "Small text & image updates",
+      "Monthly maintenance & security updates",
       "Uptime monitoring",
-      "Monthly performance check",
+      "Monthly site health check",
       "Email support (48hr response)",
     ],
   },
@@ -110,17 +99,15 @@ export const carePlans: CarePlan[] = [
     priceAmountWas: "$199",
     priceAmount: "$125",
     pricePeriod: "/month",
-    tagline: "Active support",
+    tagline: "Hands-on growth support",
     description:
-      "For businesses that want regular content updates and hands-on attention. Up to 1–2 hours of dedicated work per month.",
+      "More monthly help for content, SEO ideas, and priority support when you want your site working harder for leads.",
     items: [
-      "Up to 2 hours of maintenance per month",
       "Everything in Sprout Care",
-      "Up to 5 content updates per month",
-      "Add new sections or minor pages",
-      "SEO monitoring & recommendations",
-      "Priority email support (24hr response)",
-      "Monthly analytics report",
+      "More content updates each month",
+      "SEO & content recommendations",
+      "Priority support (24hr response)",
+      "Monthly analytics snapshot",
     ],
     featured: true,
     badge: "Recommended",
@@ -177,6 +164,12 @@ export const buildComparisonRows: BuildComparisonRow[] = [
     seedling: "1 landing page",
     evergreen: "Up to 5",
     canopy: "Up to 7",
+  },
+  {
+    feature: "Component-based studio layout",
+    seedling: true,
+    evergreen: true,
+    canopy: true,
   },
   {
     feature: "Launch & form setup support",

@@ -2,11 +2,12 @@
 import { buildComparisonRows } from "../data/pricing.ts";
 ---
 
-<section id="compare" class="section section--flow section--compare" aria-labelledby="compare-heading">
+<section id="compare" class="section section--flow section--compare section--band-cream" aria-labelledby="compare-heading">
+  <div class="section__band-inner">
   <div class="section__head">
     <p class="section__eyebrow">Compare plans</p>
     <h2 id="compare-heading">Side-by-side pricing</h2>
-    <p>See how Seedling, Evergreen, and Canopy compare on the details that matter for your launch.</p>
+    <p>Full feature breakdown for Seedling, Evergreen, and Canopy—revision rounds, pages, and what’s included at launch.</p>
   </div>
 
   <div class="pricing-compare-scroll">
@@ -54,5 +55,11 @@ import { buildComparisonRows } from "../data/pricing.ts";
         ))}
       </tbody>
     </table>
+  </div>
+
+  <div class="section__actions">
+    <a class="button button--primary" href="/#contact">Start Your Website Project</a>
+    <a class="button button--secondary" href="/#care-plans">View Care Plans</a>
+  </div>
   </div>
 </section>

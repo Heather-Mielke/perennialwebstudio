@@ -8,8 +8,8 @@ import { websitePlans } from "../data/pricing.ts";
       <p class="section__eyebrow">What we offer</p>
       <h2 id="packages-heading">Website packages</h2>
       <p>
-        Straightforward one-time pricing for static marketing and informational sites—clear scope, no hidden platforms.
-        E-commerce, customer logins, and custom web apps are out of scope; we focus on sites you can own and maintain.
+        One-time pricing for static marketing sites—clear scope, no hidden platforms. Compare details in the table below;
+        ecommerce, logins, and custom apps are out of scope.
       </p>
     </div>
 
@@ -41,7 +41,7 @@ import { websitePlans } from "../data/pricing.ts";
             </div>
             <div class="price-card__titles">
               <h4>{p.name}</h4>
-              <p class="note price-card__subtitle">{p.note}</p>
+              <p class="note price-card__subtitle price-card__best-for">{p.bestFor}</p>
             </div>
           </header>
           <p class="price-card__description">{p.description}</p>
@@ -70,7 +70,7 @@ import { websitePlans } from "../data/pricing.ts";
             class={`button price-card__cta ${p.featured ? "button--primary" : "button--secondary price-card__cta--outline"}`}
             href="#contact"
           >
-            Get started
+            Start Your Website Project
           </a>
         </footer>
       </article>

@@ -1,0 +1,48 @@
+---
+import { Check, Circle } from "@lucide/astro";
+import { fitBestFor, fitNotBestFor } from "../data/home.ts";
+---
+
+<section id="fit" class="section section--fit section--band-sage" aria-labelledby="fit-heading">
+  <div class="section__band-inner">
+    <div class="section__head">
+      <p class="section__eyebrow">Honest fit</p>
+      <h2 id="fit-heading">Is Perennial Web Studio right for you?</h2>
+      <p>
+        We’d rather point you in the right direction than sell you the wrong kind of project. Here’s where we shine—and
+        where another partner may serve you better.
+      </p>
+    </div>
+
+    <div class="fit-grid fit-grid--compare">
+      <article class="fit-panel fit-panel--yes">
+        <h3 class="fit-panel__title">Best fit</h3>
+        <ul class="fit-panel__list fit-panel__list--marked">
+          {fitBestFor.map((item) => (
+            <li>
+              <Check class="fit-panel__marker fit-panel__marker--yes" size={18} stroke-width={2.25} aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class="fit-panel fit-panel--scope">
+        <h3 class="fit-panel__title">Outside our scope</h3>
+        <p class="fit-panel__lede">We’re happy to recommend specialists when you need:</p>
+        <ul class="fit-panel__list fit-panel__list--marked">
+          {fitNotBestFor.map((item) => (
+            <li>
+              <Circle class="fit-panel__marker fit-panel__marker--scope" size={10} stroke-width={2} fill="currentColor" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <div class="section__actions">
+      <a class="button button--primary" href="/#contact">Start Your Website Project</a>
+      <a class="button button--ghost fit-panel__ghost-cta" href="/#contact">Ask a Question</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { processSteps } from "../data/home.ts";
+---
+
+<section id="process" class="section section--alt section--process section--process-home" aria-labelledby="process-heading">
+  <div class="section__head">
+    <p class="section__eyebrow">Simple process</p>
+    <h2 id="process-heading">From first call to live site</h2>
+    <p>Three clear steps—no endless meetings or surprise phases. You’ll always know what happens next.</p>
+  </div>
+
+  <ol class="steps steps--process-home">
+    {processSteps.map((step, i) => (
+      <li class="step">
+        <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{step.title}</h3>
+        <p>{step.desc}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="section__actions section__actions--on-dark">
+    <a class="button button--primary" href="/#contact">Start Your Website Project</a>
+    <a class="button button--secondary button--on-dark" href="/#work">See Example Builds</a>
+  </div>
+</section>

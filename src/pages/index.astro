@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import PositioningSection from "../components/PositioningSection.astro";
+import FitSection from "../components/FitSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import PortfolioPreview from "../components/PortfolioPreview.astro";
 import WebsitePackages from "../components/WebsitePackages.astro";
 import PricingComparison from "../components/PricingComparison.astro";
 import CarePlans from "../components/CarePlans.astro";
@@ -8,6 +12,10 @@ import Contact from "../components/Contact.astro";
 ---
 <BaseLayout title="Perennial Web Studio" bodyClass="site-body--home">
   <Hero />
+  <PositioningSection />
+  <FitSection />
+  <ProcessSection />
+  <PortfolioPreview />
   <WebsitePackages />
   <PricingComparison />
   <CarePlans />

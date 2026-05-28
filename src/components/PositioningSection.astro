@@ -1,0 +1,38 @@
+---
+import { positioningPillars, type PositioningIcon } from "../data/home.ts";
+
+const icons: Record<PositioningIcon, string> = {
+  build: `<svg class="positioning-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4"/><path d="M12 5v14"/><path d="M4 19h16"/></svg>`,
+  speed: `<svg class="positioning-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  leads: `<svg class="positioning-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  scope: `<svg class="positioning-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+};
+---
+
+<section id="positioning" class="section section--positioning section--band-white" aria-labelledby="positioning-heading">
+  <div class="section__band-inner">
+    <div class="section__head">
+      <p class="section__eyebrow">Why work with us</p>
+      <h2 id="positioning-heading">Built for businesses that need results, not fluff</h2>
+      <p>
+        Perennial Web Studio is a solo developer practice focused on brochure and marketing sites for local and small
+        businesses—clear scope, honest pricing, and sites designed to generate trust and inquiries.
+      </p>
+    </div>
+
+    <ul class="positioning-grid">
+      {positioningPillars.map((pillar, i) => (
+        <li class="positioning-card" style={`--card-i: ${i}`}>
+          <span class="positioning-card__icon" set:html={icons[pillar.icon]} />
+          <h3 class="positioning-card__title">{pillar.title}</h3>
+          <p class="positioning-card__text">{pillar.description}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="section__actions">
+      <a class="button button--primary" href="/#contact">Start Your Website Project</a>
+      <a class="button button--secondary" href="/#pricing">View Packages</a>
+    </div>
+  </div>
+</section>
