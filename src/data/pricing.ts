@@ -33,8 +33,8 @@ export type CarePlan = {
 export const websitePlans: WebsitePlan[] = [
   {
     name: "Seedling",
-    priceWas: "$999",
-    price: "$750",
+    priceWas: "$750",
+    price: "$500",
     bestFor: "Best for simple one-page websites.",
     description:
       "Establish credibility fast with one focused page—services, contact, hours, and location in one place.",
@@ -47,8 +47,8 @@ export const websitePlans: WebsitePlan[] = [
   },
   {
     name: "Evergreen",
-    priceWas: "$1,799",
-    price: "$1,250",
+    priceWas: "$1,250",
+    price: "$950",
     bestFor: "Best for established businesses that need a polished multi-page site.",
     description:
       "A fuller site with room for trust-building content—ideal when customers compare you before they call.",
@@ -63,8 +63,8 @@ export const websitePlans: WebsitePlan[] = [
   },
   {
     name: "Canopy",
-    priceWas: "$2,499",
-    price: "$1,950",
+    priceWas: "$1,650",
+    price: "$1,250",
     bestFor: "Best for businesses with multiple services, galleries, FAQs, or location pages.",
     description:
       "More room for offerings, galleries, and FAQs—without turning your site into a complex app.",
@@ -114,15 +114,12 @@ export const carePlans: CarePlan[] = [
   },
 ];
 
-/** Contact form — “Interested in” dropdown (matches site packages & care plans). */
+/** Contact form — “Interested in” dropdown (derived from package & care plan prices). */
 export const contactInterestedOptions = [
-  "Seedling – From $750",
-  "Evergreen – From $1,250",
-  "Canopy – From $1,950",
-  "Sprout Care – $75/mo",
-  "Growth Care – $125/mo",
+  ...websitePlans.map((p) => `${p.name} – From ${p.price}`),
+  ...carePlans.map((p) => `${p.name} – ${p.priceAmount}/mo`),
   "Not Sure",
-] as const;
+];
 
 /** Cell: true = check, false = —, string = show text */
 export type CompareCell = boolean | string;
