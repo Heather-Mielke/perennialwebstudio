@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<a class:list={["brand-logo", className]} href="/" aria-label="Perennial Web Studio home">
+  <span class="brand-logo__primary">Perennial</span>
+  <span class="brand-logo__secondary">Web Studio</span>
+</a>

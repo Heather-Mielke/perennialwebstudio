@@ -4,27 +4,27 @@ import { ExternalLink } from "@lucide/astro";
 ---
 
 <BaseLayout title="Portfolio — Perennial Web Studio" bodyClass="site-body--inner">
-  <div class="page-inner">
-    <header class="page-head page-head--left">
-      <p class="section__eyebrow">Our Work</p>
-      <h1>Portfolio</h1>
+  <div class="page-inner agency-page">
+    <header class="agency-page__head">
+      <p class="agency-section__eyebrow">Featured work</p>
+      <h1 class="agency-page__title">Portfolio</h1>
+      <p class="agency-page__lede">
+        Selected website projects—client work shared with permission and demo sites built to show layout, content patterns,
+        and conversion-focused structure for real-world business types.
+      </p>
     </header>
-    <p class="portfolio-empty">
-      This portfolio features selected website projects—client work shared with permission and demo sites built to show
-      layout, content patterns, and conversion-focused structure for real-world business types.
-    </p>
 
-    <h2 class="subhead">Live projects</h2>
-    <ul class="work-list">
-      <li class="work-card">
+    <h2 class="agency-page__section-title">Live projects</h2>
+    <ul class="agency-portfolio-grid">
+      <li class="agency-portfolio-card">
         <a
-          class="work-card__link"
+          class="agency-portfolio-card__link"
           href="https://dough-and-co.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
-            class="work-card__thumb"
+            class="agency-portfolio-card__thumb"
             src="/portfolio-dough-and-co.png"
             alt="Screenshot of the Dough &amp; Co. bakery demo website"
             width="3448"
@@ -32,25 +32,27 @@ import { ExternalLink } from "@lucide/astro";
             loading="eager"
             decoding="async"
           />
-          <span class="work-card__title-row">
-            <span class="work-card__title">Dough &amp; Co.</span>
-            <ExternalLink class="work-card__external" size={18} stroke-width={2} aria-hidden="true" />
-          </span>
-          <span class="work-card__url">dough-and-co.vercel.app</span>
-          <p class="work-card__note">
-            Demo bakery site—fresh batch story, menu highlights, and neighborhood bakery positioning.
-          </p>
+          <div class="agency-portfolio-card__body">
+            <span class="agency-portfolio-card__title-row">
+              <span class="agency-portfolio-card__title">Dough &amp; Co.</span>
+              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
+            </span>
+            <span class="agency-portfolio-card__url">dough-and-co.vercel.app</span>
+            <p class="agency-portfolio-card__note">
+              Demo bakery site—fresh batch story, menu highlights, and neighborhood bakery positioning.
+            </p>
+          </div>
         </a>
       </li>
-      <li class="work-card">
+      <li class="agency-portfolio-card">
         <a
-          class="work-card__link"
+          class="agency-portfolio-card__link"
           href="https://bejestransport.netlify.app/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
-            class="work-card__thumb"
+            class="agency-portfolio-card__thumb"
             src="/portfolio-bejes-transport.png"
             alt="Screenshot of the Beje's Transport Belize shuttle website"
             width="3448"
@@ -58,25 +60,27 @@ import { ExternalLink } from "@lucide/astro";
             loading="lazy"
             decoding="async"
           />
-          <span class="work-card__title-row">
-            <span class="work-card__title">Beje's Transport Belize</span>
-            <ExternalLink class="work-card__external" size={18} stroke-width={2} aria-hidden="true" />
-          </span>
-          <span class="work-card__url">bejestransport.netlify.app</span>
-          <p class="work-card__note">
-            Shuttle transportation in Belize—services, routes, booking, and contact for locals and visitors.
-          </p>
+          <div class="agency-portfolio-card__body">
+            <span class="agency-portfolio-card__title-row">
+              <span class="agency-portfolio-card__title">Beje's Transport Belize</span>
+              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
+            </span>
+            <span class="agency-portfolio-card__url">bejestransport.netlify.app</span>
+            <p class="agency-portfolio-card__note">
+              Shuttle transportation in Belize—services, routes, booking, and contact for locals and visitors.
+            </p>
+          </div>
         </a>
       </li>
-      <li class="work-card">
+      <li class="agency-portfolio-card">
         <a
-          class="work-card__link"
+          class="agency-portfolio-card__link"
           href="https://golden-tortilla.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
-            class="work-card__thumb"
+            class="agency-portfolio-card__thumb"
             src="/portfolio-golden-tortilla.png"
             alt="Screenshot of The Golden Tortilla taco shop demo website"
             width="3448"
@@ -84,16 +88,23 @@ import { ExternalLink } from "@lucide/astro";
             loading="lazy"
             decoding="async"
           />
-          <span class="work-card__title-row">
-            <span class="work-card__title">The Golden Tortilla</span>
-            <ExternalLink class="work-card__external" size={18} stroke-width={2} aria-hidden="true" />
-          </span>
-          <span class="work-card__url">golden-tortilla.vercel.app</span>
-          <p class="work-card__note">
-            Demo taco shop—menu favorites, story, and calls to action for ordering and directions.
-          </p>
+          <div class="agency-portfolio-card__body">
+            <span class="agency-portfolio-card__title-row">
+              <span class="agency-portfolio-card__title">The Golden Tortilla</span>
+              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
+            </span>
+            <span class="agency-portfolio-card__url">golden-tortilla.vercel.app</span>
+            <p class="agency-portfolio-card__note">
+              Demo taco shop—menu favorites, story, and calls to action for ordering and directions.
+            </p>
+          </div>
         </a>
       </li>
     </ul>
+
+    <div class="agency-page__actions">
+      <a class="button button--lime" href="/#contact">Start Your Project →</a>
+      <a class="button button--dark" href="/">Back to Home →</a>
+    </div>
   </div>
 </BaseLayout>

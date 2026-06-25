@@ -1,83 +1,82 @@
 ---
 import { carePlans } from "../data/pricing.ts";
+import { Leaf, Sparkles, Check } from "@lucide/astro";
+
+const careIcons = {
+  "Sprout Care": { Icon: Leaf, accent: "sprout" },
+  "Growth Care": { Icon: Sparkles, accent: "growth" },
+} as const;
 ---
 
-<section id="care-plans" class="section section--flow section--care-plans section--band-soft" aria-labelledby="care-heading">
-  <div class="section__band-inner section--care-plans__band">
-  <div class="section__head">
-    <p class="section__eyebrow">Ongoing support</p>
-    <h2 id="care-heading">Website care plans</h2>
-    <p>
-      Optional monthly help after launch—small updates, maintenance, and peace of mind so your site stays secure and
-      current while you run your business.
+<section id="care-plans" class="agency-section agency-section--dark agency-section--care" aria-labelledby="care-heading">
+  <div class="agency-section__inner">
+    <header class="agency-section__head agency-section__head--light">
+      <p class="agency-section__eyebrow agency-section__eyebrow--light">Ongoing support</p>
+      <h2 id="care-heading">Website <span class="agency-text-highlight agency-text-highlight--light">care plans</span></h2>
+      <p class="agency-section__lede agency-section__lede--light">
+        Optional monthly help after launch—small updates, maintenance, and peace of mind while you run your business.
+      </p>
+    </header>
+
+    <div class="pricing pricing--two pricing--agency pricing--care">
+      {carePlans.map((p) => {
+        const iconMeta = careIcons[p.name as keyof typeof careIcons];
+        const PlanIcon = iconMeta.Icon;
+        return (
+          <article class={`price-card price-card--agency price-card--care ${p.featured ? "price-card--featured" : ""}`}>
+            {p.badge && <span class="price-card__badge price-card__badge--care">{p.badge}</span>}
+            <div class="price-card__main">
+              <header class="price-card__header price-card__header--care">
+                <div class={`price-card__care-badge price-card__care-badge--${iconMeta.accent}`} aria-hidden="true">
+                  <PlanIcon size={22} stroke-width={1.5} />
+                </div>
+                <div class="price-card__titles">
+                  <h4>{p.name}</h4>
+                  <p class="price-card__subtitle">{p.tagline}</p>
+                </div>
+              </header>
+              <p class="price-card__description">{p.description}</p>
+              <ul class="price-card__care-features">
+                {p.items.map((item) => (
+                  <li class="price-card__care-feature">
+                    <span class="price-card__care-check-wrap">
+                      <Check class="price-card__care-check" size={12} stroke-width={2.5} aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <footer class="price-card__footer price-card__footer--care">
+              <div class="price-card__care-price-row">
+                <span class="price-card__visually-hidden">
+                  {p.priceAmountWas
+                    ? `Currently ${p.priceAmount} per month, previously ${p.priceAmountWas} per month.`
+                    : `${p.priceAmount} per month.`}
+                </span>
+                <div aria-hidden="true" class="price-card__care-price-visual">
+                  {p.priceAmountWas && <span class="price-card__care-amount-was">{p.priceAmountWas}</span>}
+                  <div class="price-card__care-price-main">
+                    <span class="price-card__care-amount">{p.priceAmount}</span>
+                    <span class="price-card__care-period">{p.pricePeriod}</span>
+                  </div>
+                </div>
+              </div>
+              <a
+                class={`button price-card__cta price-card__cta--care ${p.featured ? "button--lime" : "button--dark"}`}
+                href="#contact"
+              >
+                Choose Plan →
+              </a>
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="agency-smallprint agency-smallprint--light">
+      Domain, hosting, and third-party tool fees are separate unless quoted. Care plans cover small updates to existing
+      pages—not new apps, stores, or custom portals.
     </p>
-  </div>
-
-  <div class="pricing pricing--two">
-    {carePlans.map((p) => (
-      <article class={`price-card price-card--care ${p.featured ? "price-card--featured" : ""}`}>
-        {p.badge && <span class="price-card__badge">{p.badge}</span>}
-        <div class="price-card__main">
-          <header class="price-card__header">
-            <div class="price-card__icon price-card__icon--care" aria-hidden="true">
-              {p.name === "Sprout Care" && (
-                <svg class="price-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="8.25" />
-                  <path d="M12 7.25c-1.4 2.4-3.75 5-3.75 7.75a3.75 3.75 0 007.5 0c0-2.75-2.35-5.35-3.75-7.75z" />
-                </svg>
-              )}
-              {p.name === "Growth Care" && (
-                <svg class="price-card__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2.5v2.5M12 19v2.5M4.5 12h2.5M17 12h2.5M6.4 6.4l1.8 1.8M15.8 15.8l1.8 1.8M6.4 17.6l1.8-1.8M15.8 8.2l1.8-1.8" />
-                </svg>
-              )}
-            </div>
-            <div class="price-card__titles">
-              <h4>{p.name}</h4>
-              <p class="note price-card__subtitle">{p.tagline}</p>
-            </div>
-          </header>
-          <p class="price-card__description">{p.description}</p>
-          <ul>
-            {p.items.map((i) => (
-              <li>{i}</li>
-            ))}
-          </ul>
-        </div>
-        <footer class="price-card__footer">
-          <div class="price-card__divider" aria-hidden="true" />
-          <p class="price-card__care-price-row">
-            <span class="price-card__visually-hidden">
-              {p.priceAmountWas
-                ? `Currently ${p.priceAmount} per month, previously ${p.priceAmountWas} per month.`
-                : `${p.priceAmount} per month.`}
-            </span>
-            <span aria-hidden="true" class="price-card__care-price-visual">
-              {p.priceAmountWas && <span class="price-card__care-amount-was">{p.priceAmountWas}</span>}
-              <span class="price-card__care-amount">{p.priceAmount}</span>
-              <span class="price-card__care-period">{p.pricePeriod}</span>
-            </span>
-          </p>
-          <a
-            class={`button price-card__cta ${p.featured ? "button--primary" : "button--secondary price-card__cta--outline-care"}`}
-            href="#contact"
-          >
-            Choose Plan
-          </a>
-        </footer>
-      </article>
-    ))}
-  </div>
-
-  <p class="smallprint">
-    Domain, hosting, and third-party tool fees are separate unless quoted. Care plans cover small updates to existing
-    pages—not new apps, stores, or custom portals.
-  </p>
-
-  <div class="section__actions section__actions--after-smallprint">
-    <a class="button button--primary" href="/#contact">Ask a Question</a>
-    <a class="button button--secondary" href="/#contact">Start Your Website Project</a>
-  </div>
   </div>
 </section>

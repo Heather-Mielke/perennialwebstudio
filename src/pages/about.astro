@@ -1,20 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProcessSection from "../components/ProcessSection.astro";
+import ProcessHighlights from "../components/ProcessHighlights.astro";
 ---
 
 <BaseLayout title="About — Perennial Web Studio" bodyClass="site-body--inner">
-  <div class="page-inner">
-    <header class="page-head page-head--left">
-      <p class="section__eyebrow">About</p>
-      <h1>Small, fast marketing sites for real-world businesses.</h1>
-      <p class="page-head__lede">Nothing flashy for the sake of it.</p>
+  <div class="page-inner agency-page">
+    <header class="agency-page__head">
+      <p class="agency-section__eyebrow">About</p>
+      <h1 class="agency-page__title">Small, fast marketing sites for real-world businesses.</h1>
+      <p class="agency-page__lede">Nothing flashy for the sake of it.</p>
     </header>
 
-    <div class="about-split">
-      <div class="about-row">
-        <h2 class="about-row__title">What we believe</h2>
-        <div class="about-row__body">
+    <div class="agency-content-rows">
+      <div class="agency-content-row">
+        <h2 class="agency-content-row__label">What we believe</h2>
+        <div class="agency-content-row__body">
           <p>
             Every business deserves a proper place on the web—a page (or a few) where customers and clients can
             <strong>see who you are, what you offer, how to reach you, and where you’re located</strong> without digging
@@ -24,9 +24,9 @@ import ProcessSection from "../components/ProcessSection.astro";
         </div>
       </div>
 
-      <div class="about-row">
-        <h2 class="about-row__title">Who we are</h2>
-        <div class="about-row__body">
+      <div class="agency-content-row">
+        <h2 class="agency-content-row__label">Who we are</h2>
+        <div class="agency-content-row__body">
           <p>
             Perennial Web Studio is run by <strong>Heather Mielke</strong>, a developer based in Minnesota. The studio focuses
             on building clean, practical websites for small businesses that want something reliable, easy to manage, and
@@ -35,9 +35,9 @@ import ProcessSection from "../components/ProcessSection.astro";
         </div>
       </div>
 
-      <div class="about-row">
-        <h2 class="about-row__title">Where we work</h2>
-        <div class="about-row__body">
+      <div class="agency-content-row">
+        <h2 class="agency-content-row__label">Where we work</h2>
+        <div class="agency-content-row__body">
           <p>
             Perennial Web Studio is <strong>based in Minnesota</strong>. Projects are handled remotely by default, and we’re
             happy to take on work from <strong>anywhere in the United States</strong>—same process, clear communication, and
@@ -46,9 +46,9 @@ import ProcessSection from "../components/ProcessSection.astro";
         </div>
       </div>
 
-      <div class="about-row">
-        <h2 class="about-row__title">How we work</h2>
-        <div class="about-row__body">
+      <div class="agency-content-row">
+        <h2 class="agency-content-row__label">How we work</h2>
+        <div class="agency-content-row__body">
           <p>
             The process stays <strong>simple and straightforward</strong>: we agree on what belongs on the site, build from
             shared components you can preview in advance, review together, adjust as needed, and then launch.
@@ -59,14 +59,11 @@ import ProcessSection from "../components/ProcessSection.astro";
       </div>
     </div>
 
-    <div class="about-actions">
-      <hr class="about-actions__rule" />
-      <div class="about-actions__btns">
-        <a class="button button--primary" href="/#contact">Start a Project</a>
-        <a class="button button--secondary" href="/portfolio">See Our Work</a>
-      </div>
+    <div class="agency-page__actions">
+      <a class="button button--lime" href="/#contact">Start Your Project →</a>
+      <a class="button button--dark" href="/portfolio">See Our Work →</a>
     </div>
   </div>
 
-  <ProcessSection />
+  <ProcessHighlights />
 </BaseLayout>

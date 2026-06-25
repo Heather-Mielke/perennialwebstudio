@@ -3,7 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Privacy Policy — Perennial Web Studio" bodyClass="site-body--inner">
-  <div class="page-inner">
+  <div class="page-inner agency-page">
+    <header class="agency-page__head">
+      <p class="agency-section__eyebrow">Legal</p>
+      <h1 class="agency-page__title">Privacy Policy</h1>
+      <p class="agency-page__lede">How we collect, use, and protect information when you visit this site or get in touch.</p>
+    </header>
+
+    <div class="agency-privacy-prose">
 <style>
   [data-custom-class='body'], [data-custom-class='body'] * {
           background: transparent !important;
@@ -61,5 +68,11 @@ Websites may include contact forms that allow users to submit inquiries, but do 
     </style>
       </div>
       <br><div><span data-custom-class='body_text'>This Privacy Policy was created using Termly's </span><a href="https://termly.io/products/privacy-policy-generator/" target="_blank" rel="noopener external" data-custom-class='link'>Privacy Policy Generator</a></div>
+    </div>
+
+    <div class="agency-page__actions">
+      <a class="button button--dark" href="/terms">Terms of Service →</a>
+      <a class="button button--lime" href="/">Back to Home →</a>
+    </div>
   </div>
 </BaseLayout>

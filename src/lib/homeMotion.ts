@@ -56,7 +56,43 @@ function initSectionReveal(): void {
   }
 }
 
+function initAgencyReveal(): void {
+  if (!document.body.classList.contains("site-body--home")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const sections = document.querySelectorAll<HTMLElement>(
+    "main.site-main > .agency-section, main.site-main > .agency-hero",
+  );
+  if (sections.length === 0) return;
+
+  const reveal = (el: Element) => {
+    el.classList.add("agency-reveal--in-view");
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal(entry.target);
+        io.unobserve(entry.target);
+      }
+    },
+    { root: null, rootMargin: "0px 0px -2% 0px", threshold: 0.05 },
+  );
+
+  for (const el of sections) {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (rect.top < vh * 0.92 && rect.bottom > 48) {
+      reveal(el);
+    } else {
+      io.observe(el);
+    }
+  }
+}
+
 export function initHomeMotion(): void {
   initHeroScrollArrow();
   initSectionReveal();
+  initAgencyReveal();
 }

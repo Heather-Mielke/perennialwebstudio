@@ -1,0 +1,58 @@
+---
+import { processHighlights } from "../data/homepage.ts";
+import { Target, LayoutGrid, Rocket, Users } from "@lucide/astro";
+
+const icons = {
+  target: Target,
+  grid: LayoutGrid,
+  rocket: Rocket,
+  users: Users,
+};
+---
+
+<section id="about-value" class="agency-section agency-section--value" aria-labelledby="about-value-heading">
+  <div class="agency-value">
+    <div class="agency-value__copy">
+      <p class="agency-value__eyebrow">About perennial</p>
+      <h2 id="about-value-heading">
+        We turn your vision into a website that <span class="agency-text-highlight agency-text-highlight--light">works for your business.</span>
+      </h2>
+      <p>
+        Perennial Web Studio builds fast, clear, lead-focused marketing sites for small businesses—not custom app
+        development or vague “design-only” projects. You get honest scope, strategic structure, and a professional
+        presence that helps customers trust you before they call.
+      </p>
+      <div class="agency-value__actions">
+        <a class="button button--lime" href="/about">Learn More About Us →</a>
+      </div>
+    </div>
+
+    <div class="agency-value__media">
+      <div class="agency-value__image-wrap">
+        <img
+          class="agency-value__image"
+          src="/secondary-image.png"
+          alt="Desk with coffee, design books, and a laptop—representing thoughtful web studio work"
+          width="1536"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <ul class="agency-value__highlights" aria-label="Why work with Perennial">
+        {processHighlights.map((item) => {
+          const Icon = icons[item.icon];
+          return (
+            <li class="agency-value__highlight">
+              <span class={`agency-value__highlight-icon agency-value__highlight-icon--${item.accent}`} aria-hidden="true">
+                <Icon size={22} stroke-width={1.75} />
+              </span>
+              <span class="agency-value__highlight-label">{item.title}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>

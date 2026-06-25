@@ -2,64 +2,66 @@
 import { buildComparisonRows } from "../data/pricing.ts";
 ---
 
-<section id="compare" class="section section--flow section--compare section--band-cream" aria-labelledby="compare-heading">
-  <div class="section__band-inner">
-  <div class="section__head">
-    <p class="section__eyebrow">Compare plans</p>
-    <h2 id="compare-heading">Side-by-side pricing</h2>
-    <p>Full feature breakdown for Seedling, Evergreen, and Canopy—revision rounds, pages, and what’s included at launch.</p>
-  </div>
+<section id="compare" class="agency-section agency-section--compare" aria-labelledby="compare-heading">
+  <div class="agency-section__inner">
+    <header class="agency-section__head">
+      <p class="agency-section__eyebrow">Compare plans</p>
+      <h2 id="compare-heading">Side-by-side <span class="agency-text-highlight">feature breakdown</span></h2>
+      <p class="agency-section__lede">
+        See what’s included in Seedling, Evergreen, and Canopy—pages, revisions, launch support, and more.
+      </p>
+    </header>
 
-  <div class="pricing-compare-scroll">
-    <table class="pricing-compare" aria-describedby="compare-heading">
-      <thead>
-        <tr>
-          <th scope="col" class="pricing-compare__feature">Feature</th>
-          <th scope="col">Seedling</th>
-          <th scope="col" class="pricing-compare__col--featured">Evergreen</th>
-          <th scope="col">Canopy</th>
-        </tr>
-      </thead>
-      <tbody>
-        {buildComparisonRows.map((row) => (
+    <div class="pricing-compare-scroll pricing-compare-scroll--agency">
+      <table class="pricing-compare pricing-compare--agency" aria-describedby="compare-heading">
+        <thead>
           <tr>
-            <th scope="row" class="pricing-compare__feature">{row.feature}</th>
-            <td class="pricing-compare__cell">
-              {typeof row.seedling === "string" ? (
-                <span>{row.seedling}</span>
-              ) : row.seedling ? (
-                <span class="pricing-compare__yes" aria-label="Included">✓</span>
-              ) : (
-                <span class="pricing-compare__no">—</span>
-              )}
-            </td>
-            <td class="pricing-compare__cell pricing-compare__cell--featured">
-              {typeof row.evergreen === "string" ? (
-                <span>{row.evergreen}</span>
-              ) : row.evergreen ? (
-                <span class="pricing-compare__yes" aria-label="Included">✓</span>
-              ) : (
-                <span class="pricing-compare__no">—</span>
-              )}
-            </td>
-            <td class="pricing-compare__cell">
-              {typeof row.canopy === "string" ? (
-                <span>{row.canopy}</span>
-              ) : row.canopy ? (
-                <span class="pricing-compare__yes" aria-label="Included">✓</span>
-              ) : (
-                <span class="pricing-compare__no">—</span>
-              )}
-            </td>
+            <th scope="col" class="pricing-compare__feature">Feature</th>
+            <th scope="col">Seedling</th>
+            <th scope="col" class="pricing-compare__col--featured">Evergreen</th>
+            <th scope="col">Canopy</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          {buildComparisonRows.map((row) => (
+            <tr>
+              <th scope="row" class="pricing-compare__feature">{row.feature}</th>
+              <td class="pricing-compare__cell">
+                {typeof row.seedling === "string" ? (
+                  <span>{row.seedling}</span>
+                ) : row.seedling ? (
+                  <span class="pricing-compare__yes" aria-label="Included">✓</span>
+                ) : (
+                  <span class="pricing-compare__no">—</span>
+                )}
+              </td>
+              <td class="pricing-compare__cell pricing-compare__cell--featured">
+                {typeof row.evergreen === "string" ? (
+                  <span>{row.evergreen}</span>
+                ) : row.evergreen ? (
+                  <span class="pricing-compare__yes" aria-label="Included">✓</span>
+                ) : (
+                  <span class="pricing-compare__no">—</span>
+                )}
+              </td>
+              <td class="pricing-compare__cell">
+                {typeof row.canopy === "string" ? (
+                  <span>{row.canopy}</span>
+                ) : row.canopy ? (
+                  <span class="pricing-compare__yes" aria-label="Included">✓</span>
+                ) : (
+                  <span class="pricing-compare__no">—</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
-  <div class="section__actions">
-    <a class="button button--primary" href="/#contact">Start Your Website Project</a>
-    <a class="button button--secondary" href="/#care-plans">View Care Plans</a>
-  </div>
+    <div class="agency-section__cta-row">
+      <a class="button button--lime" href="/#contact">Start Your Project →</a>
+      <a class="button button--dark" href="/#care-plans">View Care Plans →</a>
+    </div>
   </div>
 </section>

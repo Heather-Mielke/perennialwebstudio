@@ -7,36 +7,23 @@ const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 const contactRedirect = siteUrl ? `${siteUrl}/#contact?sent=1` : "";
 ---
 
-<section id="contact" class="section section--contact">
-  <div class="contact-layout">
-    <div class="contact-intro">
-      <p class="contact-intro__eyebrow">Let's talk</p>
-      <h2 class="contact-intro__title">Start your website project</h2>
-      <p class="contact-intro__lede">
+<section id="contact" class="agency-section agency-section--contact section--contact">
+  <div class="agency-contact">
+    <div class="agency-contact__intro">
+      <p class="agency-section__eyebrow agency-section__eyebrow--light">Let's talk</p>
+      <h2 class="agency-contact__title">Start your <span class="agency-text-highlight agency-text-highlight--light">website project</span></h2>
+      <p class="agency-contact__lede">
         Tell us about your business and goals—we’ll reply within one business day with next steps. No pressure, just a
         clear conversation about scope, timeline, and the right package.
       </p>
-      <div class="contact-intro__actions">
-        <a class="button button--primary" href="#contact-form">Start Your Website Project</a>
-        <a class="button button--secondary" href="/#pricing">View Packages</a>
-      </div>
-      <ol class="contact-steps">
-        <li class="contact-steps__item">
-          <span class="contact-steps__num" aria-hidden="true">01</span>
-          <span class="contact-steps__text">Tell us about your business and goals</span>
-        </li>
-        <li class="contact-steps__item">
-          <span class="contact-steps__num" aria-hidden="true">02</span>
-          <span class="contact-steps__text">We’ll create a custom plan and timeline</span>
-        </li>
-        <li class="contact-steps__item">
-          <span class="contact-steps__num" aria-hidden="true">03</span>
-          <span class="contact-steps__text">Sit back while we build your dream site</span>
-        </li>
+      <ol class="agency-contact__steps">
+        <li><span class="agency-contact__step-num">01</span> Tell us about your business and goals</li>
+        <li><span class="agency-contact__step-num">02</span> We’ll recommend the right package and timeline</li>
+        <li><span class="agency-contact__step-num">03</span> We build, revise with you, and launch your site</li>
       </ol>
     </div>
 
-    <div class="contact-form-shell">
+    <div class="agency-contact__form-wrap contact-form-shell">
       {import.meta.env.DEV && !web3AccessKey ? (
         <p class="contact-form-dev-hint" role="status">
           Add <code>PUBLIC_WEB3FORMS_ACCESS_KEY</code> to <code>.env</code> (see <code>.env.example</code>) so submissions

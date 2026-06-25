@@ -1,6 +1,7 @@
 ---
 import { headerNav } from "../data/nav.ts";
 import { isNavLinkCurrent } from "../lib/navCurrent";
+import BrandLogo from "./BrandLogo.astro";
 
 const navCtx = {
   pathname: Astro.url.pathname,
@@ -12,15 +13,7 @@ const contactNavCurrent = isNavLinkCurrent("/#contact", navCtx);
 ---
 <header class="header">
   <div class="header__inner">
-    <a class="brand" href="/" aria-label="Perennial Web Studio home">
-      <img
-        class="brand__logo"
-        src="/logo.png"
-        alt="Perennial Web Studio"
-        width="493"
-        height="120"
-      />
-    </a>
+    <BrandLogo />
 
     <button
       type="button"
@@ -53,14 +46,14 @@ const contactNavCurrent = isNavLinkCurrent("/#contact", navCtx);
           "nav__cta",
           "nav__cta--mobile",
           "button",
-          "button--primary",
+          "button--lime",
           contactNavCurrent && "site-nav-link--current",
         ]}
         href="/#contact"
         data-nav-href="/#contact"
         aria-current={contactNavCurrent ? "true" : undefined}
       >
-        Start Your Website Project
+        Let's Work Together →
       </a>
     </nav>
 
@@ -69,14 +62,14 @@ const contactNavCurrent = isNavLinkCurrent("/#contact", navCtx);
         "header__cta",
         "header__cta--desktop",
         "button",
-        "button--primary",
+        "button--lime",
         contactNavCurrent && "site-nav-link--current",
       ]}
       href="/#contact"
       data-nav-href="/#contact"
       aria-current={contactNavCurrent ? "true" : undefined}
     >
-      Start Your Website Project
+      Let's Work Together →
     </a>
   </div>
 </header>

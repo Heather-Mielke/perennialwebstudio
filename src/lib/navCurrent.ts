@@ -75,7 +75,7 @@ export function getHomeActiveSectionId(): string | null {
   if (typeof window === "undefined") return null;
   if (normalizePathname(window.location.pathname) !== "/") return null;
 
-  const ids = ["positioning", "fit", "process", "work", "pricing", "compare", "care-plans", "contact"];
+  const ids = ["what-we-do", "work", "about-value", "process-highlights", "pricing", "compare", "care-plans", "contact"];
   const triggerLine = 108;
   let current: string | null = null;
   for (const id of ids) {
