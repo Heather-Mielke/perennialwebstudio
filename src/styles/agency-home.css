@@ -33,8 +33,8 @@
   --duration-fast: 0.22s;
   --duration-normal: 0.35s;
   --section-pad-y: clamp(7.5rem, 10vw, 10rem);
-  --text-secondary: rgba(18, 18, 18, 0.58);
-  --text-muted: rgba(18, 18, 18, 0.45);
+  --text-secondary: rgba(18, 18, 18, 0.68);
+  --text-muted: rgba(18, 18, 18, 0.62);
   --text-secondary-light: rgba(255, 255, 255, 0.72);
 }
 
@@ -298,7 +298,7 @@
 
 .agency-section__eyebrow--light,
 .agency-value__eyebrow {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .agency-section__eyebrow--light::after,
@@ -1011,7 +1011,7 @@
 
 @media (min-width: 900px) {
   .agency-timeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
     align-items: stretch;
   }
@@ -1258,7 +1258,7 @@
   padding: 0.35rem 0.85rem;
 }
 
-.agency-section--pricing .price-card--agency h4 {
+.agency-section--pricing .price-card--agency :is(h3, h4) {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.8vw, 1.75rem);
@@ -1521,7 +1521,7 @@
   border-color: rgba(0, 0, 0, 0.12);
 }
 
-.agency-section--care .price-card--care h4 {
+.agency-section--care .price-card--care :is(h3, h4) {
   margin: 0;
   font-family: var(--font-display);
   font-size: 2rem;
@@ -1869,7 +1869,7 @@
 }
 
 .site-theme--agency .section__head h2,
-.site-theme--agency .price-card h4 {
+.site-theme--agency .price-card :is(h3, h4) {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -2512,6 +2512,601 @@ html.home-scroll-reveal .site-body--home .agency-section.agency-reveal--in-view 
 .site-theme--agency .agency-privacy-prose [data-custom-class="link"] * {
   color: var(--olive) !important;
   font-family: var(--font-sans) !important;
+}
+
+/* ——— Accessibility helpers ——— */
+html {
+  scroll-padding-top: 5.75rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--lime);
+  color: var(--charcoal);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* Scroll-reveal start positions slide cards in from the side; never let them widen the page. */
+.site-theme--agency .site-main {
+  overflow-x: clip;
+}
+
+/* ——— Hero trust line ——— */
+.agency-hero__note {
+  margin: 1.35rem 0 0;
+  max-width: 32rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ——— Service card starting prices ——— */
+.agency-service-card .agency-service-card__price {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+/* ——— Developer intro (homepage) ——— */
+.agency-value__copy p:has(+ p) {
+  margin-bottom: 1rem;
+}
+
+/* ——— Demo and concept cards ——— */
+.agency-work-grid.agency-work-grid--demos {
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .agency-work-grid.agency-work-grid--demos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+.agency-demo-card:hover {
+  transform: translateY(-6px);
+}
+
+.agency-work-card__chrome {
+  align-items: center;
+}
+
+.agency-work-card__chrome .agency-demo-card__address {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: #f0efec;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agency-demo-card__screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f0efec;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-top: none;
+}
+
+.agency-demo-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.25rem 1.5rem;
+}
+
+.agency-demo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.agency-demo-card__category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.agency-demo-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.agency-demo-card__description {
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.agency-demo-card__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.agency-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.agency-label--demo {
+  background: rgba(212, 245, 74, 0.4);
+  border: 1px solid rgba(138, 171, 42, 0.5);
+  color: var(--charcoal);
+}
+
+.agency-label--concept {
+  align-self: flex-start;
+  margin-bottom: 0.65rem;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text-secondary);
+}
+
+/* ——— Portfolio page sections ——— */
+.agency-portfolio-section + .agency-portfolio-section {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.agency-portfolio-section__intro {
+  margin: -0.5rem 0 1.75rem;
+  max-width: 40rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ——— Inner page intro that leads into full-width sections ——— */
+.site-theme--agency.site-body--inner .page-inner.agency-page--intro {
+  padding-bottom: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.agency-page--intro .agency-page__head {
+  margin-bottom: 0;
+}
+
+/* ——— Comparison table on small screens ——— */
+.pricing-compare-hint {
+  display: none;
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.pricing-compare-scroll--agency:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
+}
+
+.pricing-compare--agency .pricing-compare__yes,
+.pricing-compare--agency .pricing-compare__no {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+@media (max-width: 639px) {
+  .pricing-compare-hint {
+    display: block;
+  }
+
+  .pricing-compare-scroll--agency .pricing-compare--agency {
+    min-width: 34rem;
+    overflow: clip;
+  }
+
+  .pricing-compare--agency thead th:first-child {
+    width: 10.5rem;
+  }
+
+  .pricing-compare--agency .pricing-compare__feature {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+
+  .pricing-compare--agency tbody th.pricing-compare__feature {
+    background: #fafaf9;
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .pricing-compare--agency tbody tr:nth-child(even) th.pricing-compare__feature {
+    background: #f4f4f2;
+  }
+}
+
+/* ——— Contact form states ——— */
+.agency-contact__email {
+  margin: 2rem 0 0;
+  line-height: 1.6;
+  color: var(--text-secondary-light);
+}
+
+.agency-contact__email a {
+  color: var(--lime);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form__required-note {
+  margin: 0 0 1.1rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.form__label-required {
+  color: #b42318;
+}
+
+.form__error {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+.site-theme--agency .agency-contact__form-wrap .form__control {
+  font-size: 1rem;
+}
+
+.site-theme--agency .agency-contact__form-wrap .form__control[aria-invalid="true"] {
+  border-color: #b42318;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+}
+
+.contact-form-alert strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.contact-form-alert a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.contact-form-alert:focus {
+  outline: none;
+}
+
+.site-theme--agency .button--contact-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
+}
+
+/* ——— FAQ ——— */
+.agency-faq__list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 50rem;
+}
+
+.agency-faq__item {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.agency-faq__question {
+  position: relative;
+  padding: 1.1rem 3.25rem 1.1rem 1.25rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+
+.agency-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.agency-faq__question::after {
+  content: "+";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--olive);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.agency-faq__item[open] .agency-faq__question::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.agency-faq__question:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.agency-faq__answer {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ——— Care plan terms and hosting ——— */
+.agency-info-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .agency-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.agency-info-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.agency-info-card h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.agency-info-card__list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.agency-info-card__defs {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.agency-info-card__defs dt {
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.agency-info-card__defs dd {
+  margin: 0.2rem 0 0;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ——— About page ——— */
+.agency-owner {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .agency-owner {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.agency-owner__card {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 900px) {
+  .agency-owner__card {
+    position: sticky;
+    top: 6.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.agency-owner__monogram {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--charcoal);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.agency-owner__photo {
+  display: block;
+  width: 9rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 900px) {
+  .agency-owner__photo {
+    width: 100%;
+  }
+}
+
+.agency-owner__card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.agency-owner__card figcaption strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.agency-owner__card figcaption span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.agency-about-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .agency-about-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .agency-about-highlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.agency-about-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: var(--radius-md);
+}
+
+.agency-about-highlight h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.agency-about-highlight p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ——— Testimonials (renders only when real testimonials exist) ——— */
+.agency-testimonials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .agency-testimonials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.agency-testimonial {
+  margin: 0;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: var(--radius-md);
+}
+
+.agency-testimonial blockquote {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.agency-testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 /* Reduced motion */

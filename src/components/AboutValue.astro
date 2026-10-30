@@ -1,47 +1,54 @@
 ---
-import { processHighlights } from "../data/homepage.ts";
-import { Target, LayoutGrid, Rocket, Users } from "@lucide/astro";
+import { Image } from "astro:assets";
+import secondaryImage from "../assets/secondary-image.png";
+import { developerHighlights } from "../data/homepage.ts";
+import { site } from "../data/site.ts";
+import { Code, MessageCircle, Tag, Smartphone } from "@lucide/astro";
 
 const icons = {
-  target: Target,
-  grid: LayoutGrid,
-  rocket: Rocket,
-  users: Users,
+  code: Code,
+  message: MessageCircle,
+  tag: Tag,
+  smartphone: Smartphone,
 };
 ---
 
 <section id="about-value" class="agency-section agency-section--value" aria-labelledby="about-value-heading">
   <div class="agency-value">
     <div class="agency-value__copy">
-      <p class="agency-value__eyebrow">About perennial</p>
+      <p class="agency-value__eyebrow">About the developer</p>
       <h2 id="about-value-heading">
-        We turn your vision into a website that <span class="agency-text-highlight agency-text-highlight--light">works for your business.</span>
+        Meet the developer <span class="agency-text-highlight agency-text-highlight--light">behind Perennial.</span>
       </h2>
       <p>
-        Perennial Web Studio builds fast, clear, lead-focused marketing sites for small businesses—not custom app
-        development or vague “design-only” projects. You get honest scope, strategic structure, and a professional
-        presence that helps customers trust you before they call.
+        Hi, I'm {site.owner.name}, a web developer based in Minnesota. I started Perennial Web Studio to give small
+        businesses clean, practical websites that are easy to manage and built with intention.
+      </p>
+      <p>
+        When you work with Perennial, you work directly with me, from your first message through launch. No hand-offs,
+        no sales team, and a clear scope in writing before any work begins.
       </p>
       <div class="agency-value__actions">
-        <a class="button button--lime" href="/about">Learn More About Us →</a>
+        <a class="button button--lime" href="/about">More About Me →</a>
       </div>
     </div>
 
     <div class="agency-value__media">
       <div class="agency-value__image-wrap">
-        <img
+        <Image
           class="agency-value__image"
-          src="/secondary-image.png"
-          alt="Desk with coffee, design books, and a laptop—representing thoughtful web studio work"
-          width="1536"
-          height="1024"
+          src={secondaryImage}
+          alt="Desk with coffee, design books, and a laptop in a home studio"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 900px) 50vw, 100vw"
+          format="webp"
+          quality={78}
           loading="lazy"
-          decoding="async"
         />
       </div>
 
       <ul class="agency-value__highlights" aria-label="Why work with Perennial">
-        {processHighlights.map((item) => {
+        {developerHighlights.map((item) => {
           const Icon = icons[item.icon];
           return (
             <li class="agency-value__highlight">

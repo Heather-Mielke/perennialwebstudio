@@ -1,0 +1,29 @@
+---
+import { testimonials } from "../data/testimonials.ts";
+---
+
+{testimonials.length > 0 && (
+  <section id="testimonials" class="agency-section agency-section--cream" aria-labelledby="testimonials-heading">
+    <div class="agency-section__inner">
+      <header class="agency-section__head">
+        <p class="agency-section__eyebrow">Client feedback</p>
+        <h2 id="testimonials-heading">What clients say</h2>
+      </header>
+      <ul class="agency-testimonials">
+        {testimonials.map((t) => (
+          <li>
+            <figure class="agency-testimonial">
+              <blockquote>
+                <p>{t.quote}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{t.name}</strong>
+                {t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.business}</a> : <span>{t.business}</span>}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

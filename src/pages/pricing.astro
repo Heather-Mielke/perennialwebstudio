@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WebsitePackages from "../components/WebsitePackages.astro";
+import PricingComparison from "../components/PricingComparison.astro";
+import Faq from "../components/Faq.astro";
+import { carePlans, hostingInfo, pricingScopeNote, websitePlans } from "../data/pricing.ts";
+
+const revisionSummary = websitePlans
+  .map((p) => `${p.name} includes ${p.revisionRounds} revision ${p.revisionRounds === 1 ? "round" : "rounds"}`)
+  .join(", ");
+
+const faqItems = [
+  {
+    question: "Why are prices listed as starting prices?",
+    answer: pricingScopeNote,
+  },
+  {
+    question: "What is a revision round?",
+    answer: `A revision round is one set of feedback on your site that I apply together. ${revisionSummary}. Additional revisions or new requests can be quoted separately.`,
+  },
+  {
+    question: "Are hosting and a domain included?",
+    answer: `${hostingInfo.summary} You can keep a domain you already own.`,
+  },
+  {
+    question: "What is outside the scope of these packages?",
+    answer:
+      "Online stores, customer logins and portals, payment processing, and custom web applications are not included in these packages.",
+  },
+  {
+    question: "Do I need a care plan after launch?",
+    answer: `No. Care plans are optional. They start at ${carePlans[0]?.priceAmount}/month for monitoring, small updates, and email support.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Website Pricing | Perennial Web Studio"
+  description="Small business website packages starting at $500: Seedling, Evergreen, and Canopy. Compare pages, revision rounds, and features side by side."
+  bodyClass="site-body--inner"
+>
+  <div class="page-inner agency-page agency-page--intro">
+    <header class="agency-page__head">
+      <p class="agency-section__eyebrow">Pricing</p>
+      <h1 class="agency-page__title">Website packages and pricing</h1>
+      <p class="agency-page__lede">
+        Three straightforward packages with published starting prices. Pick the one that fits your business, and I'll
+        confirm the final scope and price in writing before any work begins.
+      </p>
+    </header>
+  </div>
+
+  <WebsitePackages variant="full" />
+  <PricingComparison />
+
+  <Faq id="pricing-faq" title="Pricing questions" items={faqItems}>
+    <div class="agency-section__cta-row">
+      <a class="button button--lime" href="/contact">Start Your Project →</a>
+      <a class="button button--dark" href="/care-plans">View Care Plans →</a>
+    </div>
+  </Faq>
+</BaseLayout>

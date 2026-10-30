@@ -1,49 +1,26 @@
 ---
-import { featuredWork } from "../data/homepage.ts";
+import ProjectCard from "./ProjectCard.astro";
+import { demoProjects } from "../data/portfolio.ts";
 ---
 
 <section id="work" class="agency-section agency-section--cream" aria-labelledby="work-heading">
   <div class="agency-section__inner">
     <header class="agency-section__head agency-section__head--split">
       <div>
-        <p class="agency-section__eyebrow">Featured work</p>
-        <h2 id="work-heading">Example builds across industries</h2>
+        <p class="agency-section__eyebrow">Interactive demos</p>
+        <h2 id="work-heading">Website demos you can click through</h2>
         <p class="agency-section__lede">
-          Sample layouts illustrating how we structure local businesses for clarity, trust, and contact-ready design—not
-          implied client work unless noted on the portfolio page.
+          Fully working sample websites built by Perennial Web Studio to show responsive layouts, clear navigation, and
+          modern design for different industries.
         </p>
       </div>
-      <a class="agency-text-link" href="/portfolio">View all work →</a>
+      <a class="agency-text-link" href="/portfolio">View full portfolio →</a>
     </header>
 
-    <ul class="agency-work-grid">
-      {featuredWork.map((item) => (
+    <ul class="agency-work-grid agency-work-grid--demos">
+      {demoProjects.map((project) => (
         <li>
-          <article class={`agency-work-card agency-work-card--${item.accent}`}>
-            <a class="agency-work-card__link" href="/portfolio" tabindex="-1" aria-hidden="true">
-              <div class="agency-work-card__preview">
-                <div class="agency-work-card__chrome" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="agency-work-card__screen">
-                  <img
-                    class="agency-work-card__image"
-                    src={item.image}
-                    alt={`Screenshot of the ${item.name} example website`}
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            </a>
-            <div class="agency-work-card__body">
-              <h3>{item.name}</h3>
-              <p>{item.industry}</p>
-              <a class="agency-work-card__cta" href="/portfolio">View example →</a>
-            </div>
-          </article>
+          <ProjectCard project={project} />
         </li>
       ))}
     </ul>

@@ -3,6 +3,7 @@ import { footerNav } from "../data/nav.ts";
 import { isNavLinkCurrent } from "../lib/navCurrent";
 import { Mail } from "@lucide/astro";
 import BrandLogo from "./BrandLogo.astro";
+import { site } from "../data/site.ts";
 
 const navCtx = {
   pathname: Astro.url.pathname,
@@ -15,11 +16,11 @@ const year = new Date().getFullYear();
 const contactRows = [
   {
     label: "Location",
-    value: "Minnesota, USA — remote projects welcome nationwide",
+    value: `${site.location}. ${site.serviceArea}.`,
   },
   {
     label: "Response time",
-    value: "Usually within one business day",
+    value: `Inquiries answered ${site.inquiryResponse}`,
     muted: true,
   },
 ];
@@ -30,17 +31,17 @@ const contactRows = [
       <div class="footer__agency-brand">
         <BrandLogo class="brand-logo--footer" />
         <p class="footer__tagline">
-          Strategic brochure and marketing websites for small businesses—built to earn trust, generate leads, and look
+          Fast, mobile-friendly websites for small businesses, built to earn trust, bring in inquiries, and look
           professional online.
         </p>
         <ul class="footer__social">
           <li>
-            <a href="mailto:perennialwebstudio@gmail.com" aria-label="Email Perennial Web Studio">
+            <a href={`mailto:${site.email}`} aria-label="Email Perennial Web Studio">
               <Mail size={20} stroke-width={1.75} />
             </a>
           </li>
           <li>
-            <a href="/#contact" aria-label="Connect on Instagram">
+            <a href="/contact" aria-label="Connect on Instagram">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
@@ -49,7 +50,7 @@ const contactRows = [
             </a>
           </li>
           <li>
-            <a href="/#contact" aria-label="Connect on Facebook">
+            <a href="/contact" aria-label="Connect on Facebook">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
@@ -80,8 +81,8 @@ const contactRows = [
         <div class="footer__meta-row">
           <dt class="footer__label">Email</dt>
           <dd class="footer__value">
-            <a class="footer__contact-link" href="mailto:perennialwebstudio@gmail.com">
-              perennialwebstudio@gmail.com
+            <a class="footer__contact-link" href={`mailto:${site.email}`}>
+              {site.email}
             </a>
           </dd>
         </div>
@@ -95,8 +96,7 @@ const contactRows = [
     </address>
 
     <p class="footer__copy">
-      © {year} Perennial Web Studio. Marketing sites and simple multi-page builds—no logins, storefronts, or custom app
-      development.
+      © {year} Perennial Web Studio. Marketing websites and simple multi-page builds for small businesses.
     </p>
   </div>
 </footer>

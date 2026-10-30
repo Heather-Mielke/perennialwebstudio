@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import { ExternalLink } from "@lucide/astro";
+import type { ClientProject, DemoProject } from "../data/portfolio.ts";
+
+interface Props {
+  project: DemoProject | ClientProject;
+  /** Small badge shown next to the category */
+  label?: string;
+  ctaLabel?: string;
+}
+
+const { project, label = "Demo Project", ctaLabel = "View Live Demo" } = Astro.props;
+const displayUrl = project.url?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+---
+
+<article class="agency-work-card agency-demo-card">
+  <div class="agency-work-card__preview">
+    <div class="agency-work-card__chrome" aria-hidden="true">
+      <span></span><span></span><span></span>
+      {displayUrl && <span class="agency-demo-card__address">{displayUrl}</span>}
+    </div>
+    <div class="agency-demo-card__screen">
+      <Image
+        class="agency-work-card__image"
+        src={project.image}
+        alt={project.imageAlt}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 960px) 30vw, (min-width: 640px) 80vw, 100vw"
+        format="webp"
+        quality={78}
+        loading="lazy"
+      />
+    </div>
+  </div>
+  <div class="agency-demo-card__body">
+    <div class="agency-demo-card__meta">
+      <span class="agency-demo-card__category">{project.category}</span>
+      <span class="agency-label agency-label--demo">{label}</span>
+    </div>
+    <h3 class="agency-demo-card__title">{project.name}</h3>
+    <p class="agency-demo-card__description">{project.description}</p>
+    {project.url && (
+      <a
+        class="button button--dark agency-demo-card__cta"
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${ctaLabel}: ${project.name} (opens in a new tab)`}
+      >
+        {ctaLabel}
+        <ExternalLink size={16} stroke-width={2} aria-hidden="true" />
+      </a>
+    )}
+  </div>
+</article>

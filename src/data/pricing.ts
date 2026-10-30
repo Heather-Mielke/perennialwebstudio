@@ -1,21 +1,22 @@
 export type WebsitePlan = {
   name: string;
-  /** Strikethrough “list” price shown before the sale price */
+  /** Strikethrough list price. Only set for a genuine, time-limited, documented promotion. */
   priceWas?: string;
-  /** Current (sale) price */
+  /** Published starting price */
   price: string;
   /** Who this package is best for (shown under the title) */
   bestFor: string;
   /** Short intro (grey body) above the feature list */
   description: string;
   items: string[];
+  revisionRounds: number;
   featured?: boolean;
   badge?: string;
 };
 
 export type CarePlan = {
   name: string;
-  /** Strikethrough amount before sale, e.g. "$120" */
+  /** Strikethrough amount. Only set for a genuine, time-limited, documented promotion. */
   priceAmountWas?: string;
   /** Large amount only, e.g. "$75" */
   priceAmount: string;
@@ -26,6 +27,8 @@ export type CarePlan = {
   /** Intro paragraph above the feature list */
   description: string;
   items: string[];
+  /** Short list for homepage previews */
+  highlights: string[];
   featured?: boolean;
   badge?: string;
 };
@@ -33,95 +36,145 @@ export type CarePlan = {
 export const websitePlans: WebsitePlan[] = [
   {
     name: "Seedling",
-    priceWas: "$750",
     price: "$500",
     bestFor: "Best for simple one-page websites.",
     description:
-      "Establish credibility fast with one focused page—services, contact, hours, and location in one place.",
+      "Establish credibility quickly with one focused page that covers your services, contact details, hours, and location.",
     items: [
       "One landing-style page",
       "Mobile-friendly layout built for speed",
-      "Contact form & inquiry setup",
+      "Contact form and inquiry setup",
       "Basic on-page SEO setup",
+      "1 revision round",
     ],
+    revisionRounds: 1,
   },
   {
     name: "Evergreen",
-    priceWas: "$1,250",
     price: "$950",
     bestFor: "Best for established businesses that need a polished multi-page site.",
     description:
-      "A fuller site with room for trust-building content—ideal when customers compare you before they call.",
+      "A fuller site with room for trust-building content, ideal when customers compare options before they call.",
     items: [
-      "Up to 5 pages (Home, About, Services, Contact, +1)",
-      "Tailored layout for credibility & leads",
+      "Up to 5 pages (Home, About, Services, Contact, plus 1)",
+      "Tailored layout for credibility and leads",
       "SEO basics across all included pages",
-      "Launch support & contact form setup",
+      "Launch support and contact form setup",
+      "2 revision rounds",
     ],
+    revisionRounds: 2,
     featured: true,
     badge: "Most popular",
   },
   {
     name: "Canopy",
-    priceWas: "$1,650",
     price: "$1,250",
     bestFor: "Best for businesses with multiple services, galleries, FAQs, or location pages.",
     description:
-      "More room for offerings, galleries, and FAQs—without turning your site into a complex app.",
+      "More room for offerings, galleries, and FAQs while keeping your site a fast, static marketing website.",
     items: [
       "Up to 7 pages for services, FAQs, gallery, or locations",
       "Structured navigation for multiple offerings",
-      "Analytics setup included",
-      "Launch support & SEO across the site",
+      "Basic analytics setup",
+      "Launch support and SEO basics across the site",
+      "2 revision rounds",
     ],
+    revisionRounds: 2,
   },
 ];
+
+export const pricingScopeNote =
+  "Prices shown are starting prices. Your final quote depends on project scope, page count, content needs, and any special requirements, and is confirmed in writing before work begins.";
+
+export const revisionNote =
+  "Each package includes a defined number of revision rounds to keep your project organized and on schedule. Additional revisions or new requests can be quoted separately.";
 
 export const carePlans: CarePlan[] = [
   {
     name: "Sprout Care",
-    priceAmountWas: "$120",
     priceAmount: "$75",
     pricePeriod: "/month",
     tagline: "Essential upkeep",
     description:
-      "Keep your site healthy with small updates, security patches, and a quick monthly check-in—about 30 minutes of hands-on help.",
+      "Practical monthly upkeep for a static marketing website, so your site stays online, your contact form keeps working, and small updates get handled.",
     items: [
-      "Small text & image updates",
-      "Monthly maintenance & security updates",
       "Uptime monitoring",
-      "Monthly site health check",
-      "Email support (48hr response)",
+      "Contact form functionality checks",
+      "Routine website health and security checks",
+      "Up to 30 minutes of small text or image updates per month",
+      "Email support with a response target of two business days",
+    ],
+    highlights: [
+      "Uptime monitoring and contact form checks",
+      "Up to 30 minutes of small updates per month",
+      "Email support, two business day response target",
     ],
   },
   {
     name: "Growth Care",
-    priceAmountWas: "$199",
     priceAmount: "$125",
     pricePeriod: "/month",
     tagline: "Hands-on growth support",
     description:
-      "More monthly help for content, SEO ideas, and priority support when you want your site working harder for leads.",
+      "Everything in Sprout Care, plus more update time, a simple monthly analytics summary, and recommendations to help your site keep improving.",
     items: [
+      "Everything included in Sprout Care",
+      "Up to 60 minutes of small content updates per month, total",
+      "Basic analytics summary",
+      "SEO and content improvement recommendations",
+      "Priority email support with a response target of one business day",
+    ],
+    highlights: [
       "Everything in Sprout Care",
-      "More content updates each month",
-      "SEO & content recommendations",
-      "Priority support (24hr response)",
-      "Monthly analytics snapshot",
+      "Up to 60 minutes of small updates per month",
+      "Analytics summary and improvement recommendations",
     ],
     featured: true,
     badge: "Recommended",
   },
 ];
 
-/** Contact form — “Interested in” dropdown (derived from package & care plan prices). */
-export const contactInterestedOptions = [
-  ...websitePlans.map((p) => `${p.name} – From ${p.price}`),
-  ...carePlans.map((p) => `${p.name} – ${p.priceAmount}/mo`),
-  "Not Sure",
+/** Plain-language care plan terms shown with the plans. */
+export const carePlanTerms = [
+  "Response targets describe how quickly I reply to your request. They are not guaranteed times to resolve an issue.",
+  "Monthly update time does not roll over to the next month.",
+  "New pages, major redesigns, new features, and substantial content creation are quoted separately.",
+  "Care plans do not include advanced SEO services, guaranteed search rankings, unlimited updates, or custom application development.",
 ];
 
-/** Cell: true = check, false = —, string = show text */
+/** Hosting and domain facts. Update here if hosting bundles are introduced later. */
+export const hostingInfo = {
+  summary:
+    "Care plans cover maintenance and support for your website. Domain registration, hosting, and third-party services are separate unless they are included in your written quote.",
+  points: [
+    {
+      title: "What the care plan fee covers",
+      body: "Monitoring, routine checks, small updates within your monthly time, and email support, as listed in your plan.",
+    },
+    {
+      title: "Hosting and third-party costs",
+      body: "Hosting, domain renewal, and any paid third-party tools are billed by those providers, not included in the care plan fee.",
+    },
+    {
+      title: "Using your own domain",
+      body: "Yes. You can keep a domain you already own, or register a new one in your name so you always stay in control of it.",
+    },
+    {
+      title: "Hosting bundles",
+      body: "If you would like hosting handled as part of your project, it must be explicitly quoted in writing before it is included.",
+    },
+  ],
+};
+
+/** Contact form "Interested in" dropdown (derived from package and care plan prices). */
+export const contactInterestedOptions = [
+  ...websitePlans.map((p) => `${p.name} website (starting at ${p.price})`),
+  ...carePlans.map((p) => `${p.name} (${p.priceAmount}/month)`),
+  "Website refresh",
+  "Not sure yet",
+];
+
+/** Cell: true = check, false = not included, string = show text */
 export type CompareCell = boolean | string;
 
 export type BuildComparisonRow = {
@@ -132,6 +185,24 @@ export type BuildComparisonRow = {
 };
 
 export const buildComparisonRows: BuildComparisonRow[] = [
+  {
+    feature: "Starting price",
+    seedling: "$500",
+    evergreen: "$950",
+    canopy: "$1,250",
+  },
+  {
+    feature: "Pages included",
+    seedling: "1 landing page",
+    evergreen: "Up to 5",
+    canopy: "Up to 7",
+  },
+  {
+    feature: "Revision rounds after first review",
+    seedling: "1",
+    evergreen: "2",
+    canopy: "2",
+  },
   {
     feature: "Custom responsive layout",
     seedling: true,
@@ -157,28 +228,10 @@ export const buildComparisonRows: BuildComparisonRow[] = [
     canopy: true,
   },
   {
-    feature: "Pages included",
-    seedling: "1 landing page",
-    evergreen: "Up to 5",
-    canopy: "Up to 7",
-  },
-  {
-    feature: "Component-based studio layout",
+    feature: "Launch and form setup support",
     seedling: true,
     evergreen: true,
     canopy: true,
-  },
-  {
-    feature: "Launch & form setup support",
-    seedling: true,
-    evergreen: true,
-    canopy: true,
-  },
-  {
-    feature: "Revision rounds after first review",
-    seedling: "1",
-    evergreen: "2",
-    canopy: "2",
   },
   {
     feature: "Basic analytics setup",
@@ -187,7 +240,7 @@ export const buildComparisonRows: BuildComparisonRow[] = [
     canopy: true,
   },
   {
-    feature: "Static marketing site (no storefront / logins)",
+    feature: "Static marketing site (no storefront or logins)",
     seedling: true,
     evergreen: true,
     canopy: true,

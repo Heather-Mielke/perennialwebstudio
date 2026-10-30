@@ -1,67 +1,132 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProcessHighlights from "../components/ProcessHighlights.astro";
+import { developerHighlights } from "../data/homepage.ts";
+import { site } from "../data/site.ts";
+import { Code, MessageCircle, Tag, Smartphone } from "@lucide/astro";
+
+const icons = {
+  code: Code,
+  message: MessageCircle,
+  tag: Tag,
+  smartphone: Smartphone,
+};
+
+const { owner } = site;
+const initials = owner.name
+  .split(" ")
+  .map((part) => part[0])
+  .join("");
 ---
 
-<BaseLayout title="About — Perennial Web Studio" bodyClass="site-body--inner">
+<BaseLayout
+  title="About | Perennial Web Studio"
+  description="Perennial Web Studio is run by Heather Bejerano, a web developer in Minnesota who builds fast, practical websites for small businesses nationwide."
+  bodyClass="site-body--inner"
+>
   <div class="page-inner agency-page">
     <header class="agency-page__head">
       <p class="agency-section__eyebrow">About</p>
-      <h1 class="agency-page__title">Small, fast marketing sites for real-world businesses.</h1>
-      <p class="agency-page__lede">Nothing flashy for the sake of it.</p>
+      <h1 class="agency-page__title">Meet the developer behind Perennial Web Studio.</h1>
+      <p class="agency-page__lede">
+        Perennial is a one-person studio. When you hire Perennial, you work directly with me from first message to launch.
+      </p>
     </header>
 
-    <div class="agency-content-rows">
-      <div class="agency-content-row">
-        <h2 class="agency-content-row__label">What we believe</h2>
-        <div class="agency-content-row__body">
-          <p>
-            Every business deserves a proper place on the web—a page (or a few) where customers and clients can
-            <strong>see who you are, what you offer, how to reach you, and where you’re located</strong> without digging
-            through social feeds or outdated listings. You should be able to share one link and feel confident it represents
-            you well.
-          </p>
-        </div>
-      </div>
+    <div class="agency-owner">
+      <figure class="agency-owner__card">
+        {owner.photo ? (
+          <Image
+            class="agency-owner__photo"
+            src={owner.photo}
+            alt={`Portrait of ${owner.name}, founder of Perennial Web Studio`}
+            widths={[240, 360, 480]}
+            sizes="(min-width: 900px) 12rem, 9rem"
+            format="webp"
+            quality={80}
+            loading="eager"
+          />
+        ) : (
+          <span class="agency-owner__monogram" aria-hidden="true">{initials}</span>
+        )}
+        <figcaption>
+          <strong>{owner.name}</strong>
+          <span>{owner.role}</span>
+          <span>{site.location}</span>
+        </figcaption>
+      </figure>
 
-      <div class="agency-content-row">
-        <h2 class="agency-content-row__label">Who we are</h2>
-        <div class="agency-content-row__body">
-          <p>
-            Perennial Web Studio is run by <strong>Heather Mielke</strong>, a developer based in Minnesota. The studio focuses
-            on building clean, practical websites for small businesses that want something reliable, easy to manage, and
-            built with intention—not overcomplicated or hard to update.
-          </p>
+      <div class="agency-content-rows agency-owner__rows">
+        <div class="agency-content-row">
+          <h2 class="agency-content-row__label">Who I am</h2>
+          <div class="agency-content-row__body">
+            <p>
+              I'm <strong>{owner.name}</strong>, a web developer based in Minnesota. I started Perennial Web Studio to
+              build clean, practical websites for small businesses that want something reliable, easy to manage, and built
+              with intention, without overcomplicating it.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div class="agency-content-row">
-        <h2 class="agency-content-row__label">Where we work</h2>
-        <div class="agency-content-row__body">
-          <p>
-            Perennial Web Studio is <strong>based in Minnesota</strong>. Projects are handled remotely by default, and we’re
-            happy to take on work from <strong>anywhere in the United States</strong>—same process, clear communication, and
-            no mystery timelines.
-          </p>
+        <div class="agency-content-row">
+          <h2 class="agency-content-row__label">What I believe</h2>
+          <div class="agency-content-row__body">
+            <p>
+              Every business deserves a proper place on the web: a page, or a few, where customers can
+              <strong>see who you are, what you offer, how to reach you, and where you're located</strong> without digging
+              through social feeds or outdated listings. You should be able to share one link and feel confident it
+              represents you well.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div class="agency-content-row">
-        <h2 class="agency-content-row__label">How we work</h2>
-        <div class="agency-content-row__body">
-          <p>
-            The process stays <strong>simple and straightforward</strong>: we agree on what belongs on the site, build from
-            shared components you can preview in advance, review together, adjust as needed, and then launch.
-            <strong>Transparency</strong> matters—what’s included, what isn’t, and what happens after launch are all clearly
-            outlined up front so there are no surprises.
-          </p>
+        <div class="agency-content-row">
+          <h2 class="agency-content-row__label">Where I work</h2>
+          <div class="agency-content-row__body">
+            <p>
+              Perennial Web Studio is <strong>based in Minnesota</strong>. Projects are handled remotely, and I'm happy to
+              work with businesses <strong>anywhere in the United States</strong> with the same process and clear
+              communication.
+            </p>
+          </div>
+        </div>
+
+        <div class="agency-content-row">
+          <h2 class="agency-content-row__label">How I work</h2>
+          <div class="agency-content-row__body">
+            <p>
+              The process stays <strong>simple and straightforward</strong>. We agree on what belongs on the site, I build
+              it, we review it together within your included revision rounds, and then we launch.
+              <strong>Transparency</strong> matters to me: what's included, what isn't, and what happens after launch are
+              all outlined up front so there are no surprises.
+            </p>
+          </div>
         </div>
       </div>
     </div>
 
+    <h2 class="agency-page__section-title">Why work with Perennial</h2>
+    <ul class="agency-about-highlights">
+      {developerHighlights.map((item) => {
+        const Icon = icons[item.icon];
+        return (
+          <li class="agency-about-highlight">
+            <span class={`agency-value__highlight-icon agency-value__highlight-icon--${item.accent}`} aria-hidden="true">
+              <Icon size={22} stroke-width={1.75} />
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
     <div class="agency-page__actions">
-      <a class="button button--lime" href="/#contact">Start Your Project →</a>
-      <a class="button button--dark" href="/portfolio">See Our Work →</a>
+      <a class="button button--lime" href="/contact">Start Your Project →</a>
+      <a class="button button--dark" href="/portfolio">See the Portfolio →</a>
     </div>
   </div>
 

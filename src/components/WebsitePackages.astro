@@ -1,5 +1,12 @@
 ---
-import { websitePlans } from "../data/pricing.ts";
+import { websitePlans, pricingScopeNote, revisionNote } from "../data/pricing.ts";
+
+interface Props {
+  variant?: "preview" | "full";
+}
+
+const { variant = "full" } = Astro.props;
+const isPreview = variant === "preview";
 ---
 
 <section id="pricing" class="agency-section agency-section--pricing section--website-packages" aria-labelledby="packages-heading">
@@ -7,11 +14,11 @@ import { websitePlans } from "../data/pricing.ts";
     <header class="agency-section__head agency-section__head--light">
       <p class="agency-section__eyebrow agency-section__eyebrow--light">Website packages</p>
       <h2 id="packages-heading">
-        Straightforward pricing for <span class="agency-text-highlight agency-text-highlight--light">marketing sites that convert.</span>
+        Straightforward pricing for <span class="agency-text-highlight agency-text-highlight--light">small business websites.</span>
       </h2>
       <p class="agency-section__lede agency-section__lede--light">
-        One-time brochure and landing-page builds with clear scope—no hidden platforms. Ecommerce, logins, and custom apps
-        are out of scope.
+        One-time website builds with a clear scope and no hidden platform fees. Every package includes a mobile-friendly
+        layout, a contact form, and basic SEO setup.
       </p>
     </header>
 
@@ -42,16 +49,18 @@ import { websitePlans } from "../data/pricing.ts";
                 )}
               </div>
               <div class="price-card__titles">
-                <h4>{p.name}</h4>
+                <h3>{p.name}</h3>
                 <p class="price-card__best-for">{p.bestFor}</p>
               </div>
             </header>
             <p class="price-card__description">{p.description}</p>
-            <ul>
-              {p.items.map((i) => (
-                <li>{i}</li>
-              ))}
-            </ul>
+            {!isPreview && (
+              <ul>
+                {p.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            )}
           </div>
           <footer class="price-card__footer">
             <div class="price-card__divider" aria-hidden="true" />
@@ -70,7 +79,8 @@ import { websitePlans } from "../data/pricing.ts";
             </p>
             <a
               class={`button price-card__cta ${p.featured ? "button--lime" : "button--dark"}`}
-              href="#contact"
+              href={`/contact?plan=${encodeURIComponent(p.name)}`}
+              aria-label={`Start your project with the ${p.name} package`}
             >
               Start Your Project →
             </a>
@@ -78,5 +88,16 @@ import { websitePlans } from "../data/pricing.ts";
         </article>
       ))}
     </div>
+
+    <p class="agency-smallprint agency-smallprint--light">
+      {pricingScopeNote}
+      {!isPreview && <> {revisionNote}</>}
+    </p>
+
+    {isPreview && (
+      <div class="agency-section__cta-row">
+        <a class="button button--lime" href="/pricing">Compare All Packages →</a>
+      </div>
+    )}
   </div>
 </section>

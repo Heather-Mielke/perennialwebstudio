@@ -4,20 +4,24 @@ import Hero from "../components/Hero.astro";
 import WhatWeDo from "../components/WhatWeDo.astro";
 import FeaturedWork from "../components/FeaturedWork.astro";
 import AboutValue from "../components/AboutValue.astro";
-import ProcessHighlights from "../components/ProcessHighlights.astro";
 import WebsitePackages from "../components/WebsitePackages.astro";
-import PricingComparison from "../components/PricingComparison.astro";
 import CarePlans from "../components/CarePlans.astro";
+import ProcessHighlights from "../components/ProcessHighlights.astro";
+import Testimonials from "../components/Testimonials.astro";
 import Contact from "../components/Contact.astro";
 ---
-<BaseLayout title="Perennial Web Studio" bodyClass="site-body--home">
+<BaseLayout
+  title="Perennial Web Studio | Small Business Websites Starting at $500"
+  description="Fast, mobile-friendly websites for small businesses, designed and built by an independent developer in Minnesota. Transparent packages starting at $500 and optional monthly care plans."
+  bodyClass="site-body--home"
+>
   <Hero />
   <WhatWeDo />
   <FeaturedWork />
   <AboutValue />
+  <WebsitePackages variant="preview" />
+  <CarePlans variant="preview" />
   <ProcessHighlights />
-  <WebsitePackages />
-  <PricingComparison />
-  <CarePlans />
+  <Testimonials />
   <Contact />
 </BaseLayout>

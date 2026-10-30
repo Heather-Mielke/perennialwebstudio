@@ -1,6 +1,13 @@
 ---
-import { carePlans } from "../data/pricing.ts";
+import { carePlans, hostingInfo } from "../data/pricing.ts";
 import { Leaf, Sparkles, Check } from "@lucide/astro";
+
+interface Props {
+  variant?: "preview" | "full";
+}
+
+const { variant = "full" } = Astro.props;
+const isPreview = variant === "preview";
 
 const careIcons = {
   "Sprout Care": { Icon: Leaf, accent: "sprout" },
@@ -14,7 +21,8 @@ const careIcons = {
       <p class="agency-section__eyebrow agency-section__eyebrow--light">Ongoing support</p>
       <h2 id="care-heading">Website <span class="agency-text-highlight agency-text-highlight--light">care plans</span></h2>
       <p class="agency-section__lede agency-section__lede--light">
-        Optional monthly help after launch—small updates, maintenance, and peace of mind while you run your business.
+        Optional monthly support after launch, so your site stays online, your contact form keeps working, and small
+        updates get handled while you run your business.
       </p>
     </header>
 
@@ -22,6 +30,7 @@ const careIcons = {
       {carePlans.map((p) => {
         const iconMeta = careIcons[p.name as keyof typeof careIcons];
         const PlanIcon = iconMeta.Icon;
+        const features = isPreview ? p.highlights : p.items;
         return (
           <article class={`price-card price-card--agency price-card--care ${p.featured ? "price-card--featured" : ""}`}>
             {p.badge && <span class="price-card__badge price-card__badge--care">{p.badge}</span>}
@@ -31,13 +40,13 @@ const careIcons = {
                   <PlanIcon size={22} stroke-width={1.5} />
                 </div>
                 <div class="price-card__titles">
-                  <h4>{p.name}</h4>
+                  <h3>{p.name}</h3>
                   <p class="price-card__subtitle">{p.tagline}</p>
                 </div>
               </header>
-              <p class="price-card__description">{p.description}</p>
+              {!isPreview && <p class="price-card__description">{p.description}</p>}
               <ul class="price-card__care-features">
-                {p.items.map((item) => (
+                {features.map((item) => (
                   <li class="price-card__care-feature">
                     <span class="price-card__care-check-wrap">
                       <Check class="price-card__care-check" size={12} stroke-width={2.5} aria-hidden="true" />
@@ -64,7 +73,8 @@ const careIcons = {
               </div>
               <a
                 class={`button price-card__cta price-card__cta--care ${p.featured ? "button--lime" : "button--dark"}`}
-                href="#contact"
+                href={`/contact?plan=${encodeURIComponent(p.name)}`}
+                aria-label={`Ask about ${p.name}`}
               >
                 Choose Plan →
               </a>
@@ -74,9 +84,12 @@ const careIcons = {
       })}
     </div>
 
-    <p class="agency-smallprint agency-smallprint--light">
-      Domain, hosting, and third-party tool fees are separate unless quoted. Care plans cover small updates to existing
-      pages—not new apps, stores, or custom portals.
-    </p>
+    <p class="agency-smallprint agency-smallprint--light">{hostingInfo.summary}</p>
+
+    {isPreview && (
+      <div class="agency-section__cta-row">
+        <a class="button button--lime" href="/care-plans">See Care Plan Details →</a>
+      </div>
+    )}
   </div>
 </section>

@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { DesignConcept } from "../data/portfolio.ts";
+
+interface Props {
+  concept: DesignConcept;
+}
+
+const { concept } = Astro.props;
+---
+
+<article class="agency-work-card agency-concept-card">
+  <div class="agency-work-card__preview">
+    <div class="agency-work-card__chrome" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="agency-work-card__screen">
+      <Image
+        class="agency-work-card__image"
+        src={concept.image}
+        alt={concept.imageAlt}
+        format="webp"
+        quality={80}
+        loading="lazy"
+      />
+    </div>
+  </div>
+  <div class="agency-work-card__body">
+    <span class="agency-label agency-label--concept">Design Concept</span>
+    <h3>{concept.name}</h3>
+    <p>{concept.category}</p>
+  </div>
+</article>

@@ -1,9 +1,14 @@
 ---
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero-image.png";
+import { websitePlans } from "../data/pricing.ts";
+
+const startingPrice = websitePlans[0]?.price;
 ---
 
 <section class="agency-hero" aria-labelledby="hero-heading">
   <div class="agency-hero__copy">
-    <p class="agency-hero__eyebrow">Strategic websites. Real results.</p>
+    <p class="agency-hero__eyebrow">Websites for small businesses</p>
 
     <h1 id="hero-heading" class="agency-hero__title">
       <span class="agency-hero__title-line">Websites that</span>
@@ -13,14 +18,18 @@
     </h1>
 
     <p class="agency-hero__lede">
-      Brochure and marketing websites for small businesses that need to look professional, earn trust, and turn
-      visitors into inquiries.
+      Fast, mobile-friendly websites for small businesses that need to look professional, earn trust, and turn
+      visitors into inquiries. Designed and built by an independent web developer.
     </p>
 
     <div class="agency-hero__actions">
-      <a class="button button--dark" href="/#work">View Examples →</a>
-      <a class="button button--lime" href="/#contact">Start Your Project →</a>
+      <a class="button button--lime" href="/contact">Start Your Project →</a>
+      <a class="button button--dark" href="/#work">View Demos →</a>
     </div>
+
+    <p class="agency-hero__note">
+      Websites starting at {startingPrice}. Based in Minnesota, working with businesses nationwide.
+    </p>
   </div>
 
   <img
@@ -35,14 +44,16 @@
   />
 
   <div class="agency-hero__visual">
-    <img
+    <Image
       class="agency-hero__image"
-      src="/hero-image.png"
-      alt="Laptop showing a professional tree service marketing website"
-      width="1024"
-      height="1024"
+      src={heroImage}
+      alt="Laptop displaying a sample tree service website"
+      widths={[640, 960, 1280, 1536]}
+      sizes="(min-width: 960px) 50vw, 100vw"
+      format="webp"
+      quality={80}
       loading="eager"
-      decoding="async"
+      fetchpriority="high"
     />
   </div>
 </section>

@@ -1,12 +1,11 @@
 ---
-import { processHighlights } from "../data/homepage.ts";
-import { Target, LayoutGrid, Rocket, Users } from "@lucide/astro";
+import { processSteps } from "../data/homepage.ts";
+import { Target, LayoutGrid, Rocket } from "@lucide/astro";
 
 const icons = {
   target: Target,
   grid: LayoutGrid,
   rocket: Rocket,
-  users: Users,
 };
 ---
 
@@ -14,21 +13,21 @@ const icons = {
   <div class="agency-section__inner">
     <header class="agency-section__head">
       <p class="agency-section__eyebrow">Simple process</p>
-      <h2 id="process-highlights-heading">How we work with small businesses</h2>
+      <h2 id="process-highlights-heading">Three steps from idea to launch</h2>
       <p class="agency-section__lede">
-        A clear, collaborative path from first conversation to launch—no mystery phases or endless revisions.
+        A clear path from your first message to a live website, with no mystery phases along the way.
       </p>
     </header>
 
     <ol class="agency-timeline">
-      {processHighlights.map((item, index) => {
+      {processSteps.map((item, index) => {
         const Icon = icons[item.icon];
         const step = String(index + 1).padStart(2, "0");
         return (
           <li class="agency-timeline__item">
             <div class="agency-timeline__track" aria-hidden="true">
               <span class="agency-timeline__dot">{step}</span>
-              {index < processHighlights.length - 1 ? <span class="agency-timeline__line" /> : null}
+              {index < processSteps.length - 1 ? <span class="agency-timeline__line" /> : null}
             </div>
             <article class={`agency-timeline__card agency-timeline__card--${item.accent}`}>
               <span class={`agency-timeline__icon agency-timeline__icon--${item.accent}`}>
@@ -43,8 +42,8 @@ const icons = {
     </ol>
 
     <div class="agency-section__cta-row">
-      <a class="button button--dark" href="/#pricing">View Packages →</a>
-      <a class="button button--lime" href="/#contact">Start Your Project →</a>
+      <a class="button button--lime" href="/contact">Start Your Project →</a>
+      <a class="button button--dark" href="/pricing">View Pricing →</a>
     </div>
   </div>
 </section>

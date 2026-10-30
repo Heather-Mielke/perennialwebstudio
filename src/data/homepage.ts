@@ -1,105 +1,99 @@
-export type IndustrySample = {
-  name: string;
-  industry: string;
-  accent: "olive" | "lime" | "blue" | "orange" | "purple";
-  icon: "tree" | "scissors" | "snowflake" | "music" | "camera";
-  image: string;
-};
+import { carePlans, websitePlans } from "./pricing.ts";
 
-export const heroMockups: IndustrySample[] = [
-  {
-    name: "Evergreen Tree Care",
-    industry: "Tree service",
-    accent: "olive",
-    icon: "tree",
-    image: "/evergreenTreeCare.png",
-  },
-  {
-    name: "Luxe Hair Co.",
-    industry: "Hair salon",
-    accent: "purple",
-    icon: "scissors",
-    image: "/luxeHairCo.png",
-  },
-  {
-    name: "Summit HVAC",
-    industry: "HVAC services",
-    accent: "blue",
-    icon: "snowflake",
-    image: "/summitHVAC.png",
-  },
-  {
-    name: "Audioform",
-    industry: "DJ services",
-    accent: "orange",
-    icon: "music",
-    image: "/audioform.png",
-  },
-  {
-    name: "Reverie Photography",
-    industry: "Photography",
-    accent: "lime",
-    icon: "camera",
-    image: "/reverie.png",
-  },
-];
+const lowestPackagePrice = websitePlans[0]?.price ?? "";
+const lowestCarePrice = carePlans[0]?.priceAmount ?? "";
 
-export const featuredWork = heroMockups;
-
-export const whatWeDoCards = [
+export const serviceCards = [
   {
     title: "Website Packages",
-    description: "Straightforward brochure and marketing sites with clear scope—built to earn trust and generate inquiries.",
-    href: "/#pricing",
+    description:
+      "One-page sites and multi-page marketing websites with a clear scope, built to earn trust and bring in inquiries.",
+    price: `Starting at ${lowestPackagePrice}`,
+    href: "/pricing",
+    linkLabel: "View packages",
     icon: "monitor" as const,
     accent: "olive" as const,
   },
   {
     title: "Website Refresh",
-    description: "Update layout, messaging, and mobile experience when your current site feels dated or unclear.",
-    href: "/#contact",
+    description:
+      "Update the layout, messaging, and mobile experience when your current site feels dated or unclear.",
+    price: "Quoted by scope",
+    href: "/contact",
+    linkLabel: "Request a quote",
     icon: "refresh" as const,
     accent: "blue" as const,
   },
   {
-    title: "SEO & Strategy",
-    description: "On-page SEO basics and clear structure so local customers can find and understand your business.",
-    href: "/#contact",
+    title: "SEO Basics",
+    description:
+      "Clear page titles, descriptions, and structure so local customers can find and understand your business.",
+    price: "Included in every package",
+    href: "/pricing",
+    linkLabel: "See what's included",
     icon: "trending" as const,
     accent: "orange" as const,
   },
   {
-    title: "Ongoing Support",
-    description: "Care plans for small updates, maintenance, and peace of mind after your site goes live.",
-    href: "/#care-plans",
+    title: "Ongoing Care",
+    description:
+      "Monthly care plans for monitoring, small updates, and support after your site goes live.",
+    price: `From ${lowestCarePrice}/month`,
+    href: "/care-plans",
+    linkLabel: "View care plans",
     icon: "headphones" as const,
     accent: "purple" as const,
   },
 ];
 
-export const processHighlights = [
+/** Factual reasons to work with the studio. Shown on the homepage and About page. */
+export const developerHighlights = [
   {
-    title: "Strategic Approach",
-    description: "We focus on trust, clarity, and contact paths—not flashy effects with no business goal.",
+    title: "Professional Developer",
+    description: "Every site is designed and built by a working web developer.",
+    icon: "code" as const,
+    accent: "lime" as const,
+  },
+  {
+    title: "Direct Communication",
+    description: "You work with me directly from first message to launch.",
+    icon: "message" as const,
+    accent: "blue" as const,
+  },
+  {
+    title: "Transparent Pricing",
+    description: "Published starting prices and a written quote before work begins.",
+    icon: "tag" as const,
+    accent: "orange" as const,
+  },
+  {
+    title: "Fast, Mobile-Friendly Sites",
+    description: "Lightweight sites that load quickly and work well on phones.",
+    icon: "smartphone" as const,
+    accent: "purple" as const,
+  },
+];
+
+export const processSteps = [
+  {
+    title: "Plan Your Site",
+    description:
+      "Tell me about your business and goals. I'll recommend a package and send a written quote with a clear scope.",
     icon: "target" as const,
     accent: "lime" as const,
   },
   {
-    title: "Industry Versatile",
-    description: "From salons and contractors to photographers and restaurants—layouts adapt to your trade.",
+    title: "Design and Build",
+    description:
+      "I design and build your site, then share it for your feedback within your included revision rounds.",
     icon: "grid" as const,
     accent: "blue" as const,
   },
   {
-    title: "Focused on Results",
-    description: "Sites built to help small businesses look credible online and turn visitors into inquiries.",
+    title: "Launch and Support",
+    description:
+      "Your site goes live with the contact form tested. An optional care plan keeps it maintained afterward.",
     icon: "rocket" as const,
     accent: "orange" as const,
-  },
-  {
-    title: "Collaborative Process",
-    description: "Simple milestones, honest scope, and revisions until the site feels right for your business.",
-    icon: "users" as const,
-    accent: "purple" as const,
   },
 ];

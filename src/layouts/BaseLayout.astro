@@ -2,7 +2,35 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const { title = "Perennial Web Studio", bodyClass = "" } = Astro.props;
+import { site } from "../data/site.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  bodyClass?: string;
+}
+
+const { title = site.name, description = site.defaultDescription, bodyClass = "" } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(site.url);
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonicalUrl = new URL(pathname, siteUrl).href;
+const ogImageUrl = new URL(site.ogImage, siteUrl).href;
+const isHome = pathname === "/";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  image: ogImageUrl,
+  description: site.defaultDescription,
+  founder: { "@type": "Person", name: site.owner.name },
+  address: { "@type": "PostalAddress", addressRegion: site.locationRegion, addressCountry: "US" },
+  areaServed: { "@type": "Country", name: "United States" },
+  priceRange: "Websites from $500",
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +47,25 @@ const { title = "Perennial Web Studio", bodyClass = "" } = Astro.props;
     <link rel="apple-touch-icon" href="/favicon.png" />
 
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Laptop showing a sample small business website designed by Perennial Web Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {isHome && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />}
 
     {
       import.meta.env.PROD && (
@@ -52,8 +99,9 @@ const { title = "Perennial Web Studio", bodyClass = "" } = Astro.props;
         }
       })();
     </script>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main class="site-main">
+    <main id="main-content" class="site-main" tabindex="-1">
       <slot />
     </main>
     <Footer />

@@ -60,12 +60,7 @@ export function isNavLinkCurrent(
     */
   }
 
-  /** Home: active on `/` only when no hash and not scrolled into a home section (hero / top). */
-  if (!hash && path === "/") {
-    if (!onHome) return false;
-    if (ctx.homeSectionId) return false;
-    return true;
-  }
+  if (!hash && path === "/") return onHome;
 
   return pn === path;
 }
@@ -75,7 +70,7 @@ export function getHomeActiveSectionId(): string | null {
   if (typeof window === "undefined") return null;
   if (normalizePathname(window.location.pathname) !== "/") return null;
 
-  const ids = ["what-we-do", "work", "about-value", "process-highlights", "pricing", "compare", "care-plans", "contact"];
+  const ids = ["what-we-do", "work", "about-value", "pricing", "care-plans", "process-highlights", "contact"];
   const triggerLine = 108;
   let current: string | null = null;
   for (const id of ids) {

@@ -1,110 +1,72 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { ExternalLink } from "@lucide/astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import DesignConceptCard from "../components/DesignConceptCard.astro";
+import { demoProjects, designConcepts, clientProjects } from "../data/portfolio.ts";
 ---
 
-<BaseLayout title="Portfolio — Perennial Web Studio" bodyClass="site-body--inner">
+<BaseLayout
+  title="Portfolio | Perennial Web Studio"
+  description="Interactive website demos and design concepts by Perennial Web Studio, showing responsive layouts and modern designs for bakeries, restaurants, transportation, and other small businesses."
+  bodyClass="site-body--inner"
+>
   <div class="page-inner agency-page">
     <header class="agency-page__head">
-      <p class="agency-section__eyebrow">Featured work</p>
-      <h1 class="agency-page__title">Portfolio</h1>
+      <p class="agency-section__eyebrow">Portfolio</p>
+      <h1 class="agency-page__title">Website demos and design concepts</h1>
       <p class="agency-page__lede">
-        Selected website projects—client work shared with permission and demo sites built to show layout, content patterns,
-        and conversion-focused structure for real-world business types.
+        Explore interactive website demos and design concepts created by Perennial Web Studio. Our demos showcase
+        responsive layouts, clear navigation, and modern designs for different industries. Our design concepts highlight
+        additional styles and layouts we can create for small businesses.
       </p>
     </header>
 
-    <h2 class="agency-page__section-title">Live projects</h2>
-    <ul class="agency-portfolio-grid">
-      <li class="agency-portfolio-card">
-        <a
-          class="agency-portfolio-card__link"
-          href="https://dough-and-co.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            class="agency-portfolio-card__thumb"
-            src="/portfolio-dough-and-co.png"
-            alt="Screenshot of the Dough &amp; Co. bakery demo website"
-            width="3448"
-            height="1764"
-            loading="eager"
-            decoding="async"
-          />
-          <div class="agency-portfolio-card__body">
-            <span class="agency-portfolio-card__title-row">
-              <span class="agency-portfolio-card__title">Dough &amp; Co.</span>
-              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
-            </span>
-            <span class="agency-portfolio-card__url">dough-and-co.vercel.app</span>
-            <p class="agency-portfolio-card__note">
-              Demo bakery site—fresh batch story, menu highlights, and neighborhood bakery positioning.
-            </p>
-          </div>
-        </a>
-      </li>
-      <li class="agency-portfolio-card">
-        <a
-          class="agency-portfolio-card__link"
-          href="https://bejestransport.netlify.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            class="agency-portfolio-card__thumb"
-            src="/portfolio-bejes-transport.png"
-            alt="Screenshot of the Beje's Transport Belize shuttle website"
-            width="3448"
-            height="1778"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="agency-portfolio-card__body">
-            <span class="agency-portfolio-card__title-row">
-              <span class="agency-portfolio-card__title">Beje's Transport Belize</span>
-              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
-            </span>
-            <span class="agency-portfolio-card__url">bejestransport.netlify.app</span>
-            <p class="agency-portfolio-card__note">
-              Shuttle transportation in Belize—services, routes, booking, and contact for locals and visitors.
-            </p>
-          </div>
-        </a>
-      </li>
-      <li class="agency-portfolio-card">
-        <a
-          class="agency-portfolio-card__link"
-          href="https://golden-tortilla.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            class="agency-portfolio-card__thumb"
-            src="/portfolio-golden-tortilla.png"
-            alt="Screenshot of The Golden Tortilla taco shop demo website"
-            width="3448"
-            height="1778"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="agency-portfolio-card__body">
-            <span class="agency-portfolio-card__title-row">
-              <span class="agency-portfolio-card__title">The Golden Tortilla</span>
-              <ExternalLink class="agency-portfolio-card__external" size={18} stroke-width={2} aria-hidden="true" />
-            </span>
-            <span class="agency-portfolio-card__url">golden-tortilla.vercel.app</span>
-            <p class="agency-portfolio-card__note">
-              Demo taco shop—menu favorites, story, and calls to action for ordering and directions.
-            </p>
-          </div>
-        </a>
-      </li>
-    </ul>
+    {clientProjects.length > 0 && (
+      <section class="agency-portfolio-section" aria-labelledby="client-projects-heading">
+        <h2 id="client-projects-heading" class="agency-page__section-title">Client Projects</h2>
+        <ul class="agency-work-grid agency-work-grid--demos">
+          {clientProjects.map((project) => (
+            <li>
+              <ProjectCard project={project} label="Client Project" ctaLabel="Visit Website" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="agency-portfolio-section" aria-labelledby="demos-heading">
+      <h2 id="demos-heading" class="agency-page__section-title">Interactive Website Demos</h2>
+      <p class="agency-portfolio-section__intro">
+        Fully working sample websites built by Perennial Web Studio. Open any demo to click through it on your phone or
+        computer.
+      </p>
+      <ul class="agency-work-grid agency-work-grid--demos">
+        {demoProjects.map((project) => (
+          <li>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="agency-portfolio-section" aria-labelledby="concepts-heading">
+      <h2 id="concepts-heading" class="agency-page__section-title">Design Concepts</h2>
+      <p class="agency-portfolio-section__intro">
+        Static homepage designs that show additional visual styles and layouts. These are concept mockups, not live
+        websites.
+      </p>
+      <ul class="agency-work-grid">
+        {designConcepts.map((concept) => (
+          <li>
+            <DesignConceptCard concept={concept} />
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <div class="agency-page__actions">
-      <a class="button button--lime" href="/#contact">Start Your Project →</a>
-      <a class="button button--dark" href="/">Back to Home →</a>
+      <a class="button button--lime" href="/contact">Start Your Project →</a>
+      <a class="button button--dark" href="/pricing">View Pricing →</a>
     </div>
   </div>
 </BaseLayout>

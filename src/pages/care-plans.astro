@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CarePlans from "../components/CarePlans.astro";
+import Faq from "../components/Faq.astro";
+import { carePlanTerms, hostingInfo } from "../data/pricing.ts";
+
+const faqItems = [
+  {
+    question: "What is the difference between a response target and a resolution time?",
+    answer:
+      "A response target is how quickly I reply to your request. Fixing an issue or completing an update can take longer, depending on what is involved. I'll always let you know the expected timing when I reply.",
+  },
+  {
+    question: "What counts as a small update?",
+    answer:
+      "Small updates are changes to existing pages, such as editing text, swapping images, updating hours or prices, or adjusting a link. They are completed within your plan's monthly update time.",
+  },
+  {
+    question: "Does unused update time roll over?",
+    answer: "No. Monthly update time resets each month and does not roll over.",
+  },
+  {
+    question: "What if I need a new page or a bigger change?",
+    answer:
+      "New pages, major redesigns, new features, and substantial content creation are quoted separately, so you always know the cost before work begins.",
+  },
+  {
+    question: "Is hosting included in a care plan?",
+    answer: hostingInfo.summary,
+  },
+];
+---
+
+<BaseLayout
+  title="Website Care Plans | Perennial Web Studio"
+  description="Monthly website care plans for small businesses: Sprout Care at $75/month and Growth Care at $125/month, with monitoring, small updates, and email support."
+  bodyClass="site-body--inner"
+>
+  <div class="page-inner agency-page agency-page--intro">
+    <header class="agency-page__head">
+      <p class="agency-section__eyebrow">Care plans</p>
+      <h1 class="agency-page__title">Monthly website care plans</h1>
+      <p class="agency-page__lede">
+        Keep your website online, working, and up to date after launch. Care plans are optional, and each one has
+        clear limits on what it includes, so there are no surprises.
+      </p>
+    </header>
+  </div>
+
+  <CarePlans variant="full" />
+
+  <section class="agency-section agency-section--cream" aria-labelledby="care-terms-heading">
+    <div class="agency-section__inner">
+      <header class="agency-section__head">
+        <p class="agency-section__eyebrow">Good to know</p>
+        <h2 id="care-terms-heading">What care plans cover</h2>
+      </header>
+
+      <div class="agency-info-grid">
+        <div class="agency-info-card">
+          <h3>Plan terms</h3>
+          <ul class="agency-info-card__list">
+            {carePlanTerms.map((term) => <li>{term}</li>)}
+          </ul>
+        </div>
+        <div class="agency-info-card">
+          <h3>Hosting and domains</h3>
+          <dl class="agency-info-card__defs">
+            {hostingInfo.points.map((point) => (
+              <div>
+                <dt>{point.title}</dt>
+                <dd>{point.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq id="care-faq" title="Care plan questions" items={faqItems}>
+    <div class="agency-section__cta-row">
+      <a class="button button--lime" href="/contact?plan=Growth%20Care">Ask About a Care Plan →</a>
+      <a class="button button--dark" href="/pricing">View Website Packages →</a>
+    </div>
+  </Faq>
+</BaseLayout>

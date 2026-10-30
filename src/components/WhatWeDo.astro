@@ -1,5 +1,5 @@
 ---
-import { whatWeDoCards } from "../data/homepage.ts";
+import { serviceCards } from "../data/homepage.ts";
 import { Monitor, RefreshCw, TrendingUp, Headphones } from "@lucide/astro";
 
 const icons = {
@@ -13,14 +13,14 @@ const icons = {
 <section id="what-we-do" class="agency-section agency-section--dark" aria-labelledby="what-we-do-heading">
   <div class="agency-section__inner">
     <header class="agency-section__head agency-section__head--light">
-      <p class="agency-section__eyebrow">What we do</p>
+      <p class="agency-section__eyebrow agency-section__eyebrow--light">Services</p>
       <h2 id="what-we-do-heading">
-        Strategic websites built for any industry. <span class="agency-text-highlight">Designed to grow.</span>
+        Clear websites for small businesses. <span class="agency-text-highlight">Clear prices too.</span>
       </h2>
     </header>
 
     <ul class="agency-card-grid agency-card-grid--four">
-      {whatWeDoCards.map((card) => {
+      {serviceCards.map((card) => {
         const Icon = icons[card.icon];
         return (
           <li>
@@ -29,8 +29,9 @@ const icons = {
                 <Icon size={30} stroke-width={1.75} aria-hidden="true" />
               </span>
               <h3>{card.title}</h3>
+              <p class="agency-service-card__price">{card.price}</p>
               <p>{card.description}</p>
-              <span class="agency-service-card__link">Learn more →</span>
+              <span class="agency-service-card__link">{card.linkLabel} →</span>
             </a>
           </li>
         );

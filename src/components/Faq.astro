@@ -1,0 +1,28 @@
+---
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  items: { question: string; answer: string }[];
+}
+
+const { id, eyebrow = "Questions", title, items } = Astro.props;
+---
+
+<section id={id} class="agency-section agency-section--cream agency-faq" aria-labelledby={`${id}-heading`}>
+  <div class="agency-section__inner agency-faq__inner">
+    <header class="agency-section__head">
+      <p class="agency-section__eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-heading`}>{title}</h2>
+    </header>
+    <div class="agency-faq__list">
+      {items.map((item) => (
+        <details class="agency-faq__item">
+          <summary class="agency-faq__question">{item.question}</summary>
+          <p class="agency-faq__answer">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+    <slot />
+  </div>
+</section>
