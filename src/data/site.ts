@@ -13,6 +13,10 @@ export const site = {
   defaultDescription:
     "Perennial Web Studio builds fast, mobile-friendly brochure websites, landing pages, and multi-page marketing sites for small businesses. Transparent pricing starting at $500.",
   ogImage: "/og-image.jpg",
+  social: {
+    instagram: "https://www.instagram.com/perennialwebstudio/",
+    facebook: "https://www.facebook.com/share/14tmfGh1Udf/?mibextid=wwXIfr",
+  },
   owner: {
     name: "Heather Bejerano",
     role: "Founder and web developer",

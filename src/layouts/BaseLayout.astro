@@ -29,6 +29,7 @@ const structuredData = {
   founder: { "@type": "Person", name: site.owner.name },
   address: { "@type": "PostalAddress", addressRegion: site.locationRegion, addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
+  sameAs: [site.social.instagram, site.social.facebook],
   priceRange: "Websites from $500",
 };
 ---
