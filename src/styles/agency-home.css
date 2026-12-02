@@ -2717,11 +2717,9 @@ html {
 }
 
 /* ——— Comparison table on small screens ——— */
-.pricing-compare-hint {
-  display: none;
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+.pricing-compare-scroll--agency {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
 }
 
 .pricing-compare-scroll--agency:focus-visible {
@@ -2737,28 +2735,43 @@ html {
 }
 
 @media (max-width: 639px) {
-  .pricing-compare-hint {
-    display: block;
-  }
-
+  /* Keep the table inside the screen. A fixed min-width wider than the
+     phone lets mobile browsers zoom out and show empty space on the right. */
   .pricing-compare-scroll--agency .pricing-compare--agency {
-    min-width: 34rem;
-    overflow: clip;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .pricing-compare--agency thead th:first-child {
-    width: 10.5rem;
+    width: 34%;
+  }
+
+  .pricing-compare--agency thead th:nth-child(2),
+  .pricing-compare--agency thead th:nth-child(3),
+  .pricing-compare--agency thead th:nth-child(4) {
+    width: 22%;
+  }
+
+  .pricing-compare--agency th,
+  .pricing-compare--agency td {
+    padding: 0.55rem 0.3rem;
+    font-size: 0.75rem;
+    hyphens: manual;
+  }
+
+  .pricing-compare--agency thead th {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
   }
 
   .pricing-compare--agency .pricing-compare__feature {
-    position: sticky;
-    left: 0;
-    z-index: 1;
+    position: static;
+    left: auto;
   }
 
   .pricing-compare--agency tbody th.pricing-compare__feature {
     background: #fafaf9;
-    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.08);
   }
 
   .pricing-compare--agency tbody tr:nth-child(even) th.pricing-compare__feature {
